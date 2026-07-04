@@ -1,0 +1,16 @@
+services:
+  openproject-db:
+    command: bundle exec rake db:migrate db:seed
+    container_name: openproject-db
+    environment:
+      OPENPROJECT_LOG_LEVEL: warn
+      RAILS_LOG_LEVEL: warn
+    extends:
+      file: docker-compose.yml
+      service: openproject
+    restart: no
+
+networks:
+  docker-services:
+    external: true
+    enable_ipv6: false
