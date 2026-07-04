@@ -1,0 +1,30 @@
+services:
+  prometheus:
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+      - "--log.level=${PROMETHEUS_LOG_LEVEL:-info}"
+    container_name: prometheus
+    env_file:
+      - path: .env
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    image: prom/prometheus:v3.10.0-distroless
+    networks:
+      - docker-services
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+    volumes:
+      - /mnt/sda1/docker/volumes/prometheus:/prometheus
+      - ./config:/etc/prometheus:ro
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+
+networks:
+  docker-services:
+    external: true
+    enable_ipv6: false

@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 1s
+  evaluation_interval: 1s
+
+scrape_config_files:
+  - /etc/prometheus/runtime_scrape_configs/*.yml
+  - /etc/prometheus/scrape_configs/*.yml
