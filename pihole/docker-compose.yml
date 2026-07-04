@@ -1,0 +1,88 @@
+services:
+  pihole:
+    cap_add:
+      - CAP_NET_BIND_SERVICE
+      - CHOWN
+      - NET_ADMIN
+      - NET_BIND_SERVICE
+      - NET_RAW
+      - SYS_NICE
+    container_name: pihole
+    dns:
+      - 1.1.1.1
+    env_file:
+      - ../.env
+      - .env
+    environment:
+      # FTLCONF_debug_aliasclients: true
+      # FTLCONF_debug_all: false # otherwise, the other debugging settings will not be respected
+      # FTLCONF_debug_api: true
+      # FTLCONF_debug_arp: true
+      # FTLCONF_debug_caps: true
+      # FTLCONF_debug_config: true
+      # FTLCONF_debug_database: true
+      # FTLCONF_debug_dnssec: true
+      # FTLCONF_debug_edns0: true
+      # FTLCONF_debug_events: true
+      # FTLCONF_debug_extra: true
+      # FTLCONF_debug_flags: true
+      # FTLCONF_debug_gc: true
+      # FTLCONF_debug_helper: true
+      # FTLCONF_debug_inotify: true
+      # FTLCONF_debug_locks: true
+      # FTLCONF_debug_netlink: true
+      # FTLCONF_debug_networking: true
+      # FTLCONF_debug_ntp: true
+      # FTLCONF_debug_overtime: true
+      # FTLCONF_debug_regex: true
+      # FTLCONF_debug_reserved: true
+      # FTLCONF_debug_resolver: true
+      # FTLCONF_debug_shmem: true
+      # FTLCONF_debug_status: true
+      # FTLCONF_debug_tls: true
+      # FTLCONF_debug_vectors: true
+      # FTLCONF_debug_webserver: true
+      # FTLCONF_dns_interface: "eth0"
+      # FTLCONF_dns_reply_host_force4: true
+      # FTLCONF_dns_reply_host_IPv4: "$HOST_IP"
+      # FTLCONF_misc_extraLogging: true
+      # TAIL_FTL_LOG: 1
+      ADDITIONAL_PACKAGES: nano curl net-tools sqlite musl-locales musl-locales-lang
+      FTLCONF_debug_clients: true
+      FTLCONF_debug_queries: true
+      FTLCONF_dhcp_active: false
+      FTLCONF_dns_bogusPriv: false
+      FTLCONF_dns_domainNeeded: true
+      FTLCONF_dns_expandHosts: true
+      FTLCONF_dns_listeningMode: ALL # If using Docker's default bridge network setting, uncomment this
+      FTLCONF_dns_upstreams: "${FTLCONF_dns_upstreams:-1.1.1.1;8.8.8.8}" # override in .env to add gateway, e.g. GATEWAY_IP;1.1.1.1;8.8.8.8
+      FTLCONF_misc_privacylevel: 0
+      FTLCONF_ntp_ipv4_active: false
+      FTLCONF_ntp_ipv6_active: false
+      FTLCONF_ntp_sync_active: false
+      FTLCONF_webserver_api_password: "$FTLCONF_webserver_api_password" # will be hashed and setted in webserver.api.pwhash
+      FTLCONF_webserver_api_prettyJSON: true
+      FTLCONF_webserver_interface_boxed: false
+      PIHOLE_GID: "$GID"
+      PIHOLE_UID: "$UID"
+      TZ: ${TZ:-America/Sao_Paulo}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    hostname: pihole
+    image: pihole/pihole:latest
+    networks:
+      docker-services:
+        ipv4_address: "${PIHOLE_STATIC_IP}"
+    ports:
+      - 80:80/tcp # HTTP
+    restart: unless-stopped
+    volumes:
+      - /mnt/sda1/docker/volumes/pihole/etc_pihole:/etc/pihole
+      - ./config/adlists.list:/etc/pihole/adlists.list:ro
+      - ./dnsmasq.d:/etc/dnsmasq.d:ro
+      - ./scripts:/scripts
+
+networks:
+  docker-services:
+    external: true
+    enable_ipv6: false

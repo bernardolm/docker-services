@@ -1,0 +1,2 @@
+options timeout:1 attempts:1
+nameserver $NAMESERVER_IP
