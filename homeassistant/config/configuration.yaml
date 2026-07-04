@@ -1,0 +1,33 @@
+# Loads default set of integrations (e.g., frontend, history, logbook)
+default_config:
+
+# Text to speech
+tts:
+  - platform: google_translate
+
+# Groups allow you to combine multiple entities into one
+group: !include groups.yaml
+
+# Automations are now primarily edited in the UI, but this loads the file
+automation: !include automations.yaml
+
+# Scripts allow you to perform a sequence of actions
+script: !include scripts.yaml
+
+# Scene allows you to set multiple states of entities at once
+scene: !include scenes.yaml
+
+# Devices map
+device: !include devices.yaml
+
+logger:
+  default: warning
+  logs:
+    homeassistant.components.http: info # to watch reverse proxy errors
+    py.warnings: error
+
+# https://www.home-assistant.io/integrations/http
+# https://www.home-assistant.io/integrations/http#reverse-proxies
+http:
+  use_x_forwarded_for: true
+  trusted_proxies: !secret trusted_proxies

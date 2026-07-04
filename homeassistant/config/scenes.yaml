@@ -1,0 +1,36 @@
+- id: '1780539884027'
+  name: Luzes acesas
+  entities:
+    light.porch_lamp:
+      supported_color_modes:
+      - onoff
+      color_mode: onoff
+      friendly_name: Luz da varanda
+      supported_features: 0
+      state: 'on'
+    light.backyard_lamp:
+      supported_color_modes:
+      - onoff
+      color_mode: onoff
+      friendly_name: Luz do quintal
+      supported_features: 0
+      state: 'on'
+  metadata: {}
+- id: '1780539884028'
+  name: Luzes apagadas
+  entities:
+    light.porch_lamp:
+      supported_color_modes:
+      - onoff
+      color_mode: onoff
+      friendly_name: Luz da varanda
+      supported_features: 0
+      state: 'off'
+    light.backyard_lamp:
+      supported_color_modes:
+      - onoff
+      color_mode: onoff
+      friendly_name: Luz do quintal
+      supported_features: 0
+      state: 'off'
+  metadata: {}
