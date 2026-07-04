@@ -1,0 +1,31 @@
+services:
+
+  dockge:
+    container_name: dockge
+    env_file:
+      - path: .env
+    environment:
+      DOCKGE_STACKS_DIR: /mnt/sda1/workspaces/bernardolm/docker-services
+      PGID: 1000
+      PUID: 1000
+      TZ: ${TZ:-America/Sao_Paulo}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    image: louislam/dockge
+    networks:
+      - docker-services
+    ports:
+      - 5001:5001
+    restart: unless-stopped
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /mnt/sda1/docker/volumes:/mnt/sda1/docker/volumes
+      - /mnt/sda1/workspaces/bernardolm/docker-services:/mnt/sda1/workspaces/bernardolm/docker-services
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /mnt/sda1/docker/volumes/dockge/data:/app/data
+      # - /etc/timezone:/etc/timezone:ro
+
+networks:
+  docker-services:
+    external: true
+    enable_ipv6: false
