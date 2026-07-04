@@ -1,0 +1,6 @@
+# Ignora apenas subpastas dentro de dashboards (e tudo dentro delas)
+/config/provisioning/dashboards/*/
+
+# Permite versionar arquivos no nível raiz de dashboards (ex.: dashboards.yml)
+!/config/provisioning/dashboards/*.*
+!/config/provisioning/dashboards/from-own-grafana
