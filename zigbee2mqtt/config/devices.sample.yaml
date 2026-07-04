@@ -1,0 +1,12 @@
+"foo":
+  friendly_name: office_weather_sensor
+  icon: images/aqara_weather_sensor.png
+"bar":
+  friendly_name: living_room_weather_sensor
+  icon: images/aqara_weather_sensor.png
+"baz":
+  friendly_name: backyard_weather_sensor
+  icon: images/aqara_weather_sensor.png
+"foobar":
+  friendly_name: suite_weather_sensor
+  icon: images/aqara_weather_sensor.png

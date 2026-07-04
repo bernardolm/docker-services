@@ -1,0 +1,39 @@
+advanced:
+  cache_state_persistent: false
+  cache_state_send_on_startup: false
+  cache_state: true
+  elapsed: true
+  last_seen: ISO_8601_local
+  log_debug_to_mqtt_frontend: true
+  log_level: info
+  log_namespaced_levels:
+    z2m:mqtt: warning
+
+availability:
+  enabled: true
+
+device_options: {}
+#devices: devices.yaml
+
+frontend:
+  enabled: true
+
+homeassistant:
+  enabled: true
+  experimental_event_entities: true
+
+mqtt:
+  base_topic: zigbee2mqtt
+  client_id: zigbee2mqtt
+  force_disable_retain: false
+  include_device_information: true
+  keepalive: 60
+  reject_unauthorized: false
+  server: mqtt://emqx:1883
+
+serial:
+  adapter: zstack
+  disable_led: true
+  port: /dev/ttyACM0
+
+version: 5
