@@ -1,0 +1,29 @@
+services:
+  vaultwarden:
+    env_file:
+      - path: .env
+    environment:
+      DOMAIN: "${DOMAIN:-https://my-vw.site.com}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+      RUST_LOG: "${RUST_LOG:-info}"
+      SIGNUPS_ALLOWED: "${SIGNUPS_ALLOWED:-false}"
+      TZ: ${TZ:-America/Sao_Paulo}
+      WEBSOCKET_ENABLED: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    image: vaultwarden/server:latest
+    networks:
+      - docker-services
+    ports:
+      - "19380:80"
+      - "19443:443"
+    restart: unless-stopped
+    volumes:
+      - /mnt/sda1/docker/volumes/vaultwarden/data:/data
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+
+networks:
+  docker-services:
+    external: true
+    enable_ipv6: false
