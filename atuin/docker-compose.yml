@@ -1,0 +1,31 @@
+services:
+  atuin:
+    command: start
+    container_name: atuin
+    env_file:
+      - ../.env
+      - .env
+    environment:
+      ATUIN_HOST: "${ATUIN_HOST:-0.0.0.0}"
+      ATUIN_PORT: ${ATUIN_PORT:-8888}
+      ATUIN_OPEN_REGISTRATION: ${ATUIN_OPEN_REGISTRATION:-false}
+      ATUIN_DB_URI: "${ATUIN_DB_URI:-sqlite:///data/atuin.db}"
+      RUST_LOG: "${RUST_LOG:-info,atuin_server=info}"
+      TZ: ${TZ:-America/Sao_Paulo}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    image: ghcr.io/atuinsh/atuin:latest
+    networks:
+      - docker-services
+    ports:
+      - "${ATUIN_PORT:-8888}:${ATUIN_PORT:-8888}"
+    restart: unless-stopped
+    #    tmpfs:
+    #      - /tmp:size=64M
+    volumes:
+      - /mnt/sda1/docker/volumes/atuin/data:/data
+
+networks:
+  docker-services:
+    external: true
+    enable_ipv6: false
