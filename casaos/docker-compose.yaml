@@ -1,0 +1,25 @@
+services:
+  casaos:
+    container_name: casaos
+    env_file:
+      - path: .env
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    image: dockurr/casa
+    networks:
+      - docker-services
+    ports:
+      - 8078:8080
+    restart: unless-stopped
+    stop_grace_period: 1m
+    volumes:
+      - /mnt/sda1/docker/volumes/casaos/DATA:/DATA
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+
+networks:
+  docker-services:
+    external: true
