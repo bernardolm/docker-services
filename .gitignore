@@ -20,3 +20,4 @@
 *secret*
 terraform.tfvars
 zigbee2mqtt/config/devices.yml
+obsidian/config

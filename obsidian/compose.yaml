@@ -1,0 +1,12 @@
+services:
+  obsidian:
+    container_name: obsidian
+    restart: unless-stopped
+    image: lscr.io/linuxserver/obsidian:latest
+    ports:
+      - 3790:3000/tcp
+      - 3791:3001/tcp
+    volumes:
+      - ./config:/config
+    env_file:
+      - .env

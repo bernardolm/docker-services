@@ -2,12 +2,11 @@ services:
 
   siyuan:
     command: serve
-    # command: ['serve', '--workspace=/siyuan/workspace/', '--accessAuthCode=${AuthCode}']
     container_name: siyuan
     env_file:
       - path: .env
     environment:
-      # SIYUAN_ACCESS_AUTH_CODE_BYPASS: true
+      SIYUAN_ACCESS_AUTH_CODE_BYPASS: ${SIYUAN_ACCESS_AUTH_CODE_BYPASS:-false}
       PGID: 1000
       PUID: 1000
       SIYUAN_ACCESS_AUTH_CODE: ${SIYUAN_ACCESS_AUTH_CODE:-}

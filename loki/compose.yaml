@@ -1,6 +1,7 @@
 services:
   loki:
     command: "-config.expand-env=true -config.file=/mnt/config/config.yml"
+    container_name: loki
     env_file:
       - path: .env
     environment:
