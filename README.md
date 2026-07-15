@@ -50,7 +50,6 @@ Variáveis globais principais:
 
 - `DOCKER_VOLUMES_ROOT_PATH`: raiz dos dados persistentes, por exemplo `/docker-volumes`.
 - `TZ`: timezone padrão, por exemplo `America/Sao_Paulo`.
-- `WORKDIR_MINDEPTH` e `WORKDIR_MAXDEPTH`: profundidade usada pelos comandos de limpeza.
 
 Cada serviço recebe `WORKDIR=${DOCKER_VOLUMES_ROOT_PATH}/${CONTAINER_NAME}`. Em geral, dados persistentes ficam nesse caminho.
 

@@ -14,8 +14,6 @@ ifeq ($(CURDIR_FOLDER),docker-services)
 	exit 1
 endif
 
-WORKDIR_MINDEPTH?=2 # needs be loaded BEFORE WORKDIR_MAXDEPTH!
-
 CONTAINER_NAME_SUFFIX?=$
 CONTAINER_NAME?=${CURDIR_FOLDER}
 GID=$(shell id -g)
@@ -23,7 +21,6 @@ HOSTNAME=$(shell uname -n | cut -d. -f1)
 POST_START_SCRIPT="$(CURDIR)/post.sh"
 PRE_START_SCRIPT="$(CURDIR)/pre.sh"
 UID=$(shell id -u)
-WORKDIR_MAXDEPTH=$$(($(WORKDIR_MINDEPTH) + 1))
 WORKDIR=${DOCKER_VOLUMES_ROOT_PATH}/${CONTAINER_NAME}
 
 reset:
@@ -40,8 +37,6 @@ info:
 	@echo POST_START_SCRIPT: ${POST_START_SCRIPT}
 	@echo PRE_START_SCRIPT: ${PRE_START_SCRIPT}
 	@echo UID: ${UID}
-	@echo WORKDIR_MAXDEPTH: ${WORKDIR_MAXDEPTH}
-	@echo WORKDIR_MINDEPTH: ${WORKDIR_MINDEPTH}
 	@echo WORKDIR: ${WORKDIR}
 
 stop:
@@ -56,9 +51,6 @@ clear: remove
 	@echo "> remember: minimum depth may vary, check the structure in '${WORKDIR}' to clear correct paths"
 	@if [ ! -f "${WORKDIR}" ]; then mkdir -p "${WORKDIR}" ; fi
 	@sudo chmod -R ugo+rwX "${WORKDIR}"
-	@find "${WORKDIR}" -mindepth ${WORKDIR_MINDEPTH} -maxdepth ${WORKDIR_MAXDEPTH} \
-		| sort -n | xargs /bin/rm -rfv | wc -l | xargs -I {} echo "> {} items removed"
-	@find "${WORKDIR}" -mindepth ${WORKDIR_MINDEPTH} -maxdepth ${WORKDIR_MAXDEPTH}
 
 pre:
 	@echo "> checking pre start script... "
@@ -95,21 +87,3 @@ restart: reset remove start logs
 destroy: info clear info
 
 destroy-and-deploy: reset clear pre start post logs
-
-watch: reset stop start logs
-
-docker-pristine:
-	@docker ps -a -q | xargs -I{} sh -c "docker stop {} ; docker rm {} ;"
-	@docker rmi $(shell docker images -q) 2>/dev/null
-	@sudo systemctl stop docker.socket
-	@sudo systemctl stop docker.service
-	@sudo systemctl start docker.service
-	@sudo systemctl start docker.socket
-	@docker container prune -f
-	@docker volume prune -f
-	@docker image prune -f
-	@docker network prune -f
-	@docker system prune -f
-
-fix-permissions:
-	@sudo chmod -vR ugo+rwX "${WORKDIR}"

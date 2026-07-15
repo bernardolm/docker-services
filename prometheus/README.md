@@ -13,7 +13,6 @@ cp .env.sample .env
 Variáveis principais:
 
 - `PROMETHEUS_LOG_LEVEL`: nível de log; padrão `info`.
-- `WORKDIR_MINDEPTH`: profundidade usada em limpezas do volume.
 
 ## Arquivos de configuração
 
