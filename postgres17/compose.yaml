@@ -1,11 +1,11 @@
 services:
 
   init-volumes:
-    command: chmod -R ugo+rwX /var/lib/postgresql
+    command: chmod -R ugo+rwX /var/lib/postgresql/data
     image: alpine
     user: root
     volumes:
-      - var_lib_postgresql:/var/lib/postgresql
+      - var_lib_postgresql_data:/var/lib/postgresql/data
 
   postgres17:
     build: .
@@ -19,7 +19,7 @@ services:
         condition: service_completed_successfully
     environment:
       LANG: "pt_BR.UTF-8"
-      PGDATA: /var/lib/postgresql/17/docker
+      PGDATA: /var/lib/postgresql/data/17/docker
       PGSSLMODE: disable
       POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=pt-BR"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
@@ -32,10 +32,10 @@ services:
       - "5432:5432"
     volumes:
       - ${PWD}/config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
-      - var_lib_postgresql:/var/lib/postgresql
+      - var_lib_postgresql_data:/var/lib/postgresql/data
 
 volumes:
-  var_lib_postgresql:
+  var_lib_postgresql_data:
 
 networks:
   docker-services:
