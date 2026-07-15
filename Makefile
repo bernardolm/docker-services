@@ -1,8 +1,8 @@
 MAKEFLAGS += --no-print-directory
-.SILENT:
-.ONESHELL:
 .DEFAULT_GOAL=info
 .EXPORT_ALL_VARIABLES:
+.ONESHELL:
+.SILENT:
 
 env_file = .env
 
@@ -74,8 +74,7 @@ pre:
 	fi
 
 setup-network:
-	@docker network inspect docker-services >/dev/null 2>&1 || \
-		docker network create --driver bridge --attachable --subnet 172.30.0.0/24 --gateway 172.30.0.1 docker-services
+	@. ../network.sh
 
 start: setup-network
 	@echo "> starting container"

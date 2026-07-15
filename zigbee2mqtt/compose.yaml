@@ -1,7 +1,7 @@
 services:
   zigbee2mqtt:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     container_name: zigbee2mqtt
     devices:
@@ -20,4 +20,3 @@ services:
       - ./images:/app/images:ro
       - /mnt/sda1/docker/volumes/zigbee2mqtt/data:/app/data
       - /run/udev:/run/udev:ro
-

@@ -1,7 +1,7 @@
 services:
   homebox:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     container_name: homebox
     environment:
@@ -15,4 +15,3 @@ services:
       - 7745:7745
     volumes:
       - /mnt/sda1/docker/volumes/homebox/data:/data
-

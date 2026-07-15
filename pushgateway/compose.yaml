@@ -2,7 +2,7 @@ services:
   pushgateway:
     container_name: pushgateway
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     command:
       - "--log.level=${PUSHGATEWAY_LOG_LEVEL:-info}"

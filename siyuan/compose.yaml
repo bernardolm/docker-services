@@ -2,7 +2,7 @@ services:
 
   siyuan:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     command: serve
     container_name: siyuan
@@ -18,4 +18,3 @@ services:
       - 6806:6806
     volumes:
       - /mnt/sda1/docker/volumes/siyuan/workspace:/siyuan/workspace
-

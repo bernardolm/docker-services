@@ -1,28 +1,22 @@
 services:
+
   base:
-    container_name: base
     env_file:
       - path: .env
         required: false
     environment:
       TZ: ${TZ:-America/Sao_Paulo}
-    group_add:
-      - keep-groups
-      - docker
     extra_hosts:
       - host.docker.internal:host-gateway
+    group_add:
+      - 983 # docker group
     networks:
       - docker-services
     pid: host
     restart: unless-stopped
     sysctls:
       - net.ipv6.conf.all.disable_ipv6=1
-    user: "${UID:-1000}:${GID:-1000}"
+    user: "${UID:-1000}:${GID:-983}" # docker group
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
-
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

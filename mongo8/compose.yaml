@@ -2,7 +2,7 @@ services:
   mongo8:
     container_name: mongo8
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     environment:
       MONGO_INITDB_ROOT_USERNAME: "${MONGO_INITDB_ROOT_USERNAME}"
@@ -14,7 +14,7 @@ services:
   mongo-express:
     container_name: mongo-express
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     environment:
       ME_CONFIG_BASICAUTH_ENABLED: false

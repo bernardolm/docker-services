@@ -1,7 +1,7 @@
 services:
   redis:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     command:
       - "redis-server"

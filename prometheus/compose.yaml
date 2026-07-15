@@ -1,7 +1,7 @@
 services:
   prometheus:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
@@ -15,4 +15,3 @@ services:
     volumes:
       - /mnt/sda1/docker/volumes/prometheus:/prometheus
       - ./config:/etc/prometheus:ro
-

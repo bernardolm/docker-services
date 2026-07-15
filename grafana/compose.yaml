@@ -2,7 +2,7 @@ services:
 
   grafana:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     environment:
       GF_AUTH_GOOGLE_ALLOW_SIGN_UP: "${GF_AUTH_GOOGLE_ALLOW_SIGN_UP:-false}"
@@ -21,4 +21,3 @@ services:
       - ./config/grafana.ini:/etc/grafana/grafana.ini:ro
       - ./config/provisioning:/etc/grafana/provisioning:ro
       - /mnt/sda1/docker/volumes/grafana:/var/lib/grafana
-

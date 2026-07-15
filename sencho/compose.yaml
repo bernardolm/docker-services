@@ -1,21 +1,36 @@
 services:
+
+  init-volumes:
+    image: alpine
+    volumes:
+      - app_data:/app/data
+    command: chown -vR 1000:983 /app/data
+
   sencho:
-    extends:
-      file: ../compose.yaml
-      service: base
     container_name: sencho
+    depends_on:
+      - init-volumes
+    extends:
+      file: ../_base/compose.yaml
+      service: base
     environment:
       COMPOSE_DIR: /mnt/sda1/workspaces/bernardolm/docker-services
-      PGID: 1000
-      PUID: 1000
       SENCHO_PUBLIC_URL: ${SENCHO_PUBLIC_URL:-}
-      SENCHO_USER: sencho
+      SENCHO_USER: 1000
     image: saelix/sencho:latest
+    networks:
+      - docker-services
     ports:
       - "1852:1852"
     volumes:
-      - /mnt/sda1/docker/volumes:/mnt/sda1/docker/volumes
       - /mnt/sda1/workspaces/bernardolm/docker-services:/mnt/sda1/workspaces/bernardolm/docker-services
       - /var/run/docker.sock:/var/run/docker.sock
-      - /mnt/sda1/docker/volumes/sencho/data:/app/data
+      - app_data:/app/data
 
+volumes:
+  app_data:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

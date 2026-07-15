@@ -1,6 +1,6 @@
 x-shared: &shared
   extends:
-    file: ../compose.yaml
+    file: ../base_compose.yaml
     service: base
   environment:
     GENERIC_TIMEZONE: ${TZ:-America/Sao_Paulo}

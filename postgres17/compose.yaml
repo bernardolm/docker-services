@@ -1,7 +1,7 @@
 services:
   postgres17:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     build: .
     command:
@@ -21,4 +21,3 @@ services:
       - ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
       - ./config/postgresql.conf:/etc/postgresql17/postgresql.conf:ro
       - /mnt/sda1/docker/volumes/postgres17:/var/lib/postgresql
-

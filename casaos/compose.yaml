@@ -1,7 +1,7 @@
 services:
   casaos:
     extends:
-      file: ../compose.yaml
+      file: ../base_compose.yaml
       service: base
     container_name: casaos
     image: dockurr/casa
@@ -11,4 +11,3 @@ services:
     volumes:
       - /mnt/sda1/docker/volumes/casaos/DATA:/DATA
       - /var/run/docker.sock:/var/run/docker.sock
-
