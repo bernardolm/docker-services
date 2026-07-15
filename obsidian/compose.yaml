@@ -1,5 +1,8 @@
 services:
   obsidian:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: obsidian
     restart: unless-stopped
     image: lscr.io/linuxserver/obsidian:latest

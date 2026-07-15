@@ -1,5 +1,8 @@
 services:
   sencho:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: sencho
     env_file:
       - path: .env

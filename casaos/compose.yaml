@@ -1,5 +1,8 @@
 services:
   casaos:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: casaos
     env_file:
       - path: .env

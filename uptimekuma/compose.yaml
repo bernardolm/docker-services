@@ -1,6 +1,9 @@
 services:
 
   uptimekuma:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: uptimekuma
     env_file:
       - path: .env

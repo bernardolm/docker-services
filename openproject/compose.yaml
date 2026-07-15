@@ -1,5 +1,8 @@
 services:
   openproject:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: openproject
     env_file:
       - path: .env

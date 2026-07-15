@@ -1,5 +1,8 @@
 services:
   mongo8:
+    extends:
+      file: ../compose.yaml
+      service: base
     env_file:
       - path: .env
     environment:
@@ -19,6 +22,9 @@ services:
       - /etc/timezone:/etc/timezone:ro
 
   mongo-express:
+    extends:
+      file: ../compose.yaml
+      service: base
     environment:
       ME_CONFIG_BASICAUTH_ENABLED: false
       ME_CONFIG_BASICAUTH_PASSWORD: "${ME_CONFIG_BASICAUTH_PASSWORD}"

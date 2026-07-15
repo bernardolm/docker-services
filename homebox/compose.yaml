@@ -1,5 +1,8 @@
 services:
   homebox:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: homebox
     env_file:
       - path: .env

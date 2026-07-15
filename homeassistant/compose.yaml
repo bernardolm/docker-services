@@ -1,5 +1,8 @@
 services:
   homeassistant:
+    extends:
+      file: ../compose.yaml
+      service: base
     cap_add:
       - NET_ADMIN
       - NET_RAW

@@ -1,5 +1,8 @@
 services:
   atuin:
+    extends:
+      file: ../compose.yaml
+      service: base
     command: start
     container_name: atuin
     env_file:

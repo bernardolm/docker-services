@@ -1,6 +1,9 @@
 services:
 
   siyuan:
+    extends:
+      file: ../compose.yaml
+      service: base
     command: serve
     container_name: siyuan
     env_file:

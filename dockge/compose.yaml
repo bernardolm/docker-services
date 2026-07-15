@@ -1,6 +1,9 @@
 services:
 
   dockge:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: dockge
     env_file:
       - path: .env

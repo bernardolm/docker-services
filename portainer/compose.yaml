@@ -1,6 +1,9 @@
 services:
 
   portainer:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: portainer
     env_file:
       - path: .env

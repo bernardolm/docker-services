@@ -1,5 +1,8 @@
 services:
   zabbix-server:
+    extends:
+      file: ../compose.yaml
+      service: base
     depends_on:
       - zabbix-snmp
     env_file:
@@ -33,6 +36,9 @@ services:
       - /etc/timezone:/etc/timezone:ro
 
   zabbix-snmp:
+    extends:
+      file: ../compose.yaml
+      service: base
     env_file:
       - path: .env
     environment:
@@ -55,6 +61,9 @@ services:
       - /etc/timezone:/etc/timezone:ro
 
   zabbix-web:
+    extends:
+      file: ../compose.yaml
+      service: base
     depends_on:
       - zabbix-server
     env_file:
@@ -89,6 +98,9 @@ services:
       - /etc/timezone:/etc/timezone:ro
 
   zabbix-agent2:
+    extends:
+      file: ../compose.yaml
+      service: base
     depends_on:
       - zabbix-server
     env_file:

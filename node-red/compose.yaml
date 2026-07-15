@@ -1,6 +1,9 @@
 services:
 
   nodered:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: nodered
     env_file:
       - path: .env

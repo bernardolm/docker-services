@@ -1,4 +1,7 @@
 x-shared: &shared
+  extends:
+    file: ../compose.yaml
+    service: base
   env_file:
     - path: ../.env
     - path: .env

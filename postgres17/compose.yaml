@@ -1,5 +1,8 @@
 services:
   postgres17:
+    extends:
+      file: ../compose.yaml
+      service: base
     build: .
     command:
       - "postgres"

@@ -1,6 +1,9 @@
 services:
 
   rabbitmq:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: rabbitmq
     env_file:
       - path: .env

@@ -1,5 +1,8 @@
 services:
   emqx:
+    extends:
+      file: ../compose.yaml
+      service: base
     container_name: emqx
     env_file:
       - ../.env

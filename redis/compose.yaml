@@ -1,5 +1,8 @@
 services:
   redis:
+    extends:
+      file: ../compose.yaml
+      service: base
     command:
       - "redis-server"
       - "/usr/local/etc/redis/redis.conf"
