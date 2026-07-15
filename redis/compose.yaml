@@ -12,7 +12,7 @@ services:
       - "redis-server"
       - "/usr/local/etc/redis/redis.conf"
       - "--loglevel"
-      - "${REDIS_LOG_LEVEL:-notice}"
+      - "${REDIS_LOG_LEVEL:-warning}"
     container_name: redis
     depends_on:
       init-volumes:

@@ -18,7 +18,7 @@ services:
     environment:
       COMPOSE_DIR: /mnt/sda1/workspaces/bernardolm/docker-services
       SENCHO_PUBLIC_URL: ${SENCHO_PUBLIC_URL:-}
-      SENCHO_USER: 1000
+      SENCHO_USER: node
     image: saelix/sencho:latest
     networks:
       - docker-services

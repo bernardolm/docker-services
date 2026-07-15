@@ -1,12 +1,12 @@
 services:
 
   dockge:
-    extends:
-      file: ../_base/compose.yaml
-      service: base
     container_name: dockge
     environment:
       DOCKGE_STACKS_DIR: /mnt/sda1/workspaces/bernardolm/docker-services
+    extends:
+      file: ../_base/compose.yaml
+      service: base
     image: louislam/dockge
     ports:
       - 5001:5001

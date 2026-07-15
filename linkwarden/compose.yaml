@@ -24,7 +24,7 @@ services:
     ports:
       - "13276:3000"
     volumes:
-      - ${PWD}/config/linkwarden.conf:/usr/local/etc/linkwarden/linkwarden.conf:ro
+      - ./config/linkwarden.conf:/usr/local/etc/linkwarden/linkwarden.conf:ro
       - data_data:/data/data
 
   meilisearch:

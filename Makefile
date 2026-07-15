@@ -4,10 +4,7 @@ MAKEFLAGS += --no-print-directory
 .ONESHELL:
 .SILENT:
 
-env_file = .env
-ifeq ($(wildcard $(env_file)),)
-	$(shell cp $(env_file).sample $(env_file))
-endif
+$(shell touch .env)
 -include $(env_file)
 
 CURDIR_FOLDER=$(shell basename $(CURDIR))

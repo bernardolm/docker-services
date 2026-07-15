@@ -17,7 +17,7 @@ services:
       - 8123:8123
     privileged: true
     volumes:
-      - ${PWD}/config:/config
+      - ./config:/config
       - /run/dbus:/run/dbus:ro
 
 networks:

@@ -1,9 +1,9 @@
 services:
   casaos:
+    container_name: casaos
     extends:
       file: ../_base/compose.yaml
       service: base
-    container_name: casaos
     image: dockurr/casa
     ports:
       - 8078:8080
