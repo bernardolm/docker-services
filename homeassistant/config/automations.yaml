@@ -22,16 +22,6 @@
       data: {}
   mode: single
 
-# - id: "1781242113611"
-#   alias: saindo de casa
-#   description: ""
-#   use_blueprint:
-#     path: homeassistant/notify_leaving_zone.yaml
-#     input:
-#       person_entity: person.bernardo
-#       zone_entity: zone.home
-#       notify_device: ad4cdfce30adc3feac8b0286ba11a832
-
 - alias: bernardo saiu de casa
   description: ""
   triggers:

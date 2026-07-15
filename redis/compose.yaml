@@ -1,19 +1,40 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /data
+    image: alpine
+    user: root
+    volumes:
+      - data:/data
+
   redis:
-    extends:
-      file: ../base_compose.yaml
-      service: base
     command:
       - "redis-server"
       - "/usr/local/etc/redis/redis.conf"
       - "--loglevel"
       - "${REDIS_LOG_LEVEL:-notice}"
     container_name: redis
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     environment:
       SKIP_FIX_PERMS: 1
+    extends:
+      file: ../_base/compose.yaml
+      service: base
     image: redis:alpine
+    networks:
+      - docker-services
     ports:
       - "6379:6379"
     volumes:
       - ./config/redis.conf:/usr/local/etc/redis/redis.conf:ro
-      - /mnt/sda1/docker/volumes/redis/data:/data
+      - data:/data
+
+volumes:
+  data:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

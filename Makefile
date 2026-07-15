@@ -5,12 +5,10 @@ MAKEFLAGS += --no-print-directory
 .SILENT:
 
 env_file = .env
-
 ifeq ($(wildcard $(env_file)),)
 	$(shell cp $(env_file).sample $(env_file))
 endif
-
--include ../$(env_file) $(env_file)
+-include $(env_file)
 
 CURDIR_FOLDER=$(shell basename $(CURDIR))
 

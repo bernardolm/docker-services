@@ -1,9 +1,17 @@
 services:
 
+  init-volumes:
+    command: chmod -R ugo+rwX /var/lib/grafana
+    image: alpine
+    user: root
+    volumes:
+      - var_lib_grafana:/var/lib/grafana
+
   grafana:
-    extends:
-      file: ../base_compose.yaml
-      service: base
+    container_name: grafana
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     environment:
       GF_AUTH_GOOGLE_ALLOW_SIGN_UP: "${GF_AUTH_GOOGLE_ALLOW_SIGN_UP:-false}"
       GF_AUTH_GOOGLE_CLIENT_ID: "${GF_AUTH_GOOGLE_CLIENT_ID}"
@@ -14,10 +22,23 @@ services:
       GF_PLUGINS_PREINSTALL: "grafana-simple-json-datasource"
       GF_SERVER_DOMAIN: "${GF_SERVER_DOMAIN:-grafana.yourdomain.com}"
       GF_SERVER_ROOT_URL: "${GF_SERVER_ROOT_URL:-http://my.grafana.server/}"
+    extends:
+      file: ../_base/compose.yaml
+      service: base
     image: grafana/grafana-oss:latest
+    networks:
+      - docker-services
     ports:
       - "3000:3000"
     volumes:
       - ./config/grafana.ini:/etc/grafana/grafana.ini:ro
       - ./config/provisioning:/etc/grafana/provisioning:ro
-      - /mnt/sda1/docker/volumes/grafana:/var/lib/grafana
+      - var_lib_grafana:/var/lib/grafana
+
+volumes:
+  var_lib_grafana:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

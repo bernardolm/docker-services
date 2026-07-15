@@ -2,7 +2,7 @@ services:
 
   rabbitmq:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     container_name: rabbitmq
     environment:

@@ -2,7 +2,7 @@ services:
   zabbix-server:
     container_name: zabbix-server
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     depends_on:
       - zabbix-snmp
@@ -29,7 +29,7 @@ services:
   zabbix-snmp:
     container_name: zabbix-snmp
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     environment:
       ZBX_DEBUGLEVEL: "${ZBX_DEBUGLEVEL:-3}"
@@ -45,7 +45,7 @@ services:
   zabbix-web:
     container_name: zabbix-web
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     depends_on:
       - zabbix-server
@@ -72,7 +72,7 @@ services:
   zabbix-agent2:
     container_name: zabbix-agent2
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     depends_on:
       - zabbix-server

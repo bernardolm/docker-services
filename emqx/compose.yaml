@@ -1,9 +1,20 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /opt/emqx/data
+    image: alpine
+    user: root
+    volumes:
+      - opt_emqx_data:/opt/emqx/data
+
   emqx:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     container_name: emqx
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     environment:
       EMQX_LOG_CONSOLE_LEVEL: ${EMQX_LOG_CONSOLE_LEVEL:-info}
       EMQX_NODE_NAME: emqx@lan
@@ -16,4 +27,13 @@ services:
       # - "18083:18083"
     volumes:
       - ./config/emqx.conf:/etc/emqx/emqx.conf:ro
-      - /mnt/sda1/docker/volumes/emqx/data:/opt/emqx/data
+      # - /mnt/sda1/docker/volumes/emqx/data:/opt/emqx/data
+      - opt_emqx_data:/opt/emqx/data
+
+volumes:
+  opt_emqx_data:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

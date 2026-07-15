@@ -1,7 +1,7 @@
 services:
   loki:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     command: "-config.expand-env=true -config.file=/mnt/config/config.yml"
     container_name: loki

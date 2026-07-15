@@ -2,7 +2,7 @@ services:
 
   karakeep:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     container_name: karakeep
     environment:
@@ -42,7 +42,7 @@ services:
 
   meilisearch:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     container_name: meilisearch
     environment:
@@ -63,7 +63,7 @@ services:
 
   chrome:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     command: [ chromium-browser, "--headless", "--disable-gpu", "--no-sandbox", "--remote-debugging-address=0.0.0.0", "--remote-debugging-port=9222", "--enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb", "--disable-dev-shm-usage", "--hide-scrollbars" ]
     container_name: chrome

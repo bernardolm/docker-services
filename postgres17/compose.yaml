@@ -1,23 +1,43 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /var/lib/postgresql
+    image: alpine
+    user: root
+    volumes:
+      - var_lib_postgresql:/var/lib/postgresql
+
   postgres17:
-    extends:
-      file: ../base_compose.yaml
-      service: base
     build: .
     command:
       - "postgres"
       - "-c"
       - "log_min_messages=${POSTGRES_LOG_LEVEL:-info}"
     container_name: postgres17
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     environment:
       LANG: "pt_BR.UTF-8"
-      PGDATA: "/var/lib/postgresql/data/pgdata"
+      PGDATA: /var/lib/postgresql/17/docker
       PGSSLMODE: disable
       POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=pt-BR"
-      POSTGRES_PASSWORD: "$POSTGRES_PASSWORD"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    extends:
+      file: ../_base/compose.yaml
+      service: base
+    networks:
+      - docker-services
     ports:
       - "5432:5432"
     volumes:
-      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
-      - ./config/postgresql.conf:/etc/postgresql17/postgresql.conf:ro
-      - /mnt/sda1/docker/volumes/postgres17:/var/lib/postgresql
+      - ${PWD}/config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - var_lib_postgresql:/var/lib/postgresql
+
+volumes:
+  var_lib_postgresql:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

@@ -1,7 +1,7 @@
 services:
   casaos:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     container_name: casaos
     image: dockurr/casa

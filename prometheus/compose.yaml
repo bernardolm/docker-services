@@ -1,7 +1,7 @@
 services:
   prometheus:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"

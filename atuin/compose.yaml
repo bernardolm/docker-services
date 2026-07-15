@@ -1,10 +1,20 @@
 services:
+  init-volumes:
+    command: chmod -R ugo+rwX /data
+    image: alpine
+    user: root
+    volumes:
+      - data:/data
+
   atuin:
-    extends:
-      file: ../base_compose.yaml
-      service: base
     command: start
     container_name: atuin
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    extends:
+      file: ../_base/compose.yaml
+      service: base
     environment:
       ATUIN_HOST: "${ATUIN_HOST:-0.0.0.0}"
       ATUIN_PORT: ${ATUIN_PORT:-8888}
@@ -14,7 +24,13 @@ services:
     image: ghcr.io/atuinsh/atuin:latest
     ports:
       - "${ATUIN_PORT:-8888}:${ATUIN_PORT:-8888}"
-    #    tmpfs:
-    #      - /tmp:size=64M
     volumes:
-      - /mnt/sda1/docker/volumes/atuin/data:/data
+      - data:/data
+
+volumes:
+  data:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

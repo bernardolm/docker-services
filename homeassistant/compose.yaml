@@ -1,14 +1,14 @@
 services:
+
   homeassistant:
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     cap_add:
       - NET_ADMIN
       - NET_RAW
     container_name: homeassistant
     devices:
-      # - /dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X0000000000000000-if00:/dev/ttyACM0
       - /dev/ttyACM0:/dev/ttyACM0
     group_add:
       - dialout
@@ -17,5 +17,10 @@ services:
       - 8123:8123
     privileged: true
     volumes:
-      - /mnt/sda1/docker/volumes/homeassistant/config:/config
+      - ${PWD}/config:/config
       - /run/dbus:/run/dbus:ro
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

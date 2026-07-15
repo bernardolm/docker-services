@@ -1,0 +1,51 @@
+services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /data/data /meili_data
+    image: alpine
+    user: root
+    volumes:
+      - data_data:/data/data
+      - meili_data:/meili_data
+
+  linkwarden:
+    container_name: linkwarden
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-linkwarden}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres17}:5432/${POSTGRES_DBNAME:-linkwarden}
+    extends:
+      file: ../_base/compose.yaml
+      service: base
+    image: ghcr.io/linkwarden/linkwarden:latest
+    networks:
+      - docker-services
+    ports:
+      - "13276:3000"
+    volumes:
+      - ${PWD}/config/linkwarden.conf:/usr/local/etc/linkwarden/linkwarden.conf:ro
+      - data_data:/data/data
+
+  meilisearch:
+    container_name: meilisearch
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    extends:
+      file: ../_base/compose.yaml
+      service: base
+    image: getmeili/meilisearch:v1.12.8
+    networks:
+      - docker-services
+    volumes:
+      - meili_data:/meili_data
+
+volumes:
+  data_data:
+  meili_data:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

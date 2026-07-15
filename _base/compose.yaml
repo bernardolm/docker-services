@@ -12,11 +12,11 @@ services:
       - 983 # docker group
     networks:
       - docker-services
-    pid: host
+    # pid: host
     restart: unless-stopped
     sysctls:
       - net.ipv6.conf.all.disable_ipv6=1
-    user: "${UID:-1000}:${GID:-983}" # docker group
+    # user: "${UID:-1000}:${GID:-983}" # docker group
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro

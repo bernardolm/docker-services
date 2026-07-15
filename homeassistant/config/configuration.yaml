@@ -23,7 +23,7 @@ device: !include devices.yaml
 logger:
   default: warning
   logs:
-    homeassistant.components.http: info # to watch reverse proxy errors
+    homeassistant.components.http: debug # to watch reverse proxy errors
     py.warnings: error
 
 # https://www.home-assistant.io/integrations/http

@@ -2,7 +2,7 @@ services:
   vaultwarden:
     container_name: vaultwarden
     extends:
-      file: ../base_compose.yaml
+      file: ../_base/compose.yaml
       service: base
     environment:
       DOMAIN: "${DOMAIN:-https://my-vw.site.com}"
