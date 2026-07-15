@@ -9,7 +9,6 @@
         entity_id: scene.luzes_apagadas
       data: {}
   mode: single
-
 - alias: anoitecer
   triggers:
     - trigger: sun
@@ -21,7 +20,6 @@
         entity_id: scene.luzes_acesas
       data: {}
   mode: single
-
 - alias: bernardo saiu de casa
   description: ""
   triggers:
@@ -41,7 +39,6 @@
       data:
         message: bernardo saiu de casa
   mode: single
-
 - alias: bernardo chegou em casa
   description: ""
   triggers:
