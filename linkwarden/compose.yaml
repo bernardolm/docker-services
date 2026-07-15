@@ -6,6 +6,7 @@ services:
     container_name: linkwarden
     env_file:
       - path: .env
+        required: false
     environment:
       # LINKWARDEN_ACCESS_AUTH_CODE_BYPASS: true
       PGID: 1000
