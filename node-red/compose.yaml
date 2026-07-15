@@ -5,25 +5,4 @@ services:
       file: ../compose.yaml
       service: base
     container_name: nodered
-    env_file:
-      - path: .env
-    environment:
-      PGID: 1000
-      PUID: 1000
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: nodered
-    networks:
-      - docker-services
-    # ports:
-    #   - 6806:6806
-    restart: unless-stopped
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
-
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

@@ -1,27 +1,18 @@
 services:
   mongo8:
+    container_name: mongo8
     extends:
       file: ../compose.yaml
       service: base
-    env_file:
-      - path: .env
     environment:
       MONGO_INITDB_ROOT_USERNAME: "${MONGO_INITDB_ROOT_USERNAME}"
       MONGO_INITDB_ROOT_PASSWORD: "${MONGO_INITDB_ROOT_PASSWORD}"
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: mongo:8
-    networks:
-      - docker-services
     ports:
       - "27017:27017"
-    restart: unless-stopped
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
   mongo-express:
+    container_name: mongo-express
     extends:
       file: ../compose.yaml
       service: base
@@ -30,21 +21,6 @@ services:
       ME_CONFIG_BASICAUTH_PASSWORD: "${ME_CONFIG_BASICAUTH_PASSWORD}"
       ME_CONFIG_BASICAUTH_USERNAME: "${ME_CONFIG_BASICAUTH_USERNAME}"
       ME_CONFIG_MONGODB_URL: mongodb://host.docker.internal:27017/
-      TZ: ${TZ:-America/Sao_Paulo}
-    env_file:
-      - path: .env
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: mongo-express:latest
-    networks:
-      - docker-services
     ports:
       - 8081:8081
-    restart: unless-stopped
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
-
-networks:
-  docker-services:
-    external: true

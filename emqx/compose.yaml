@@ -4,32 +4,17 @@ services:
       file: ../compose.yaml
       service: base
     container_name: emqx
-    env_file:
-      - ../.env
-      - .env
     environment:
       EMQX_LOG_CONSOLE_LEVEL: ${EMQX_LOG_CONSOLE_LEVEL:-info}
       EMQX_NODE_NAME: emqx@lan
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: emqx/emqx:latest
-    networks:
-      - docker-services
     ports:
       - "1883:1883"
       # - "8083:8083"
       # - "8084:8084"
       # - "8883:8883"
       # - "18083:18083"
-    restart: unless-stopped
     volumes:
       - ./config/emqx.conf:/etc/emqx/emqx.conf:ro
       - /mnt/sda1/docker/volumes/emqx/data:/opt/emqx/data
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

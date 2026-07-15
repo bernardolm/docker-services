@@ -10,28 +10,13 @@ services:
     devices:
       # - /dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X0000000000000000-if00:/dev/ttyACM0
       - /dev/ttyACM0:/dev/ttyACM0
-    env_file:
-      - path: .env
-    environment:
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     group_add:
       - dialout
     image: ghcr.io/home-assistant/home-assistant:stable
-    networks:
-      - docker-services
     ports:
       - 8123:8123
     privileged: true
-    restart: unless-stopped
     volumes:
       - /mnt/sda1/docker/volumes/homeassistant/config:/config
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - /run/dbus:/run/dbus:ro
 
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

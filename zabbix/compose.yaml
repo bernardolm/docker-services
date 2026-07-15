@@ -1,12 +1,11 @@
 services:
   zabbix-server:
+    container_name: zabbix-server
     extends:
       file: ../compose.yaml
       service: base
     depends_on:
       - zabbix-snmp
-    env_file:
-      - path: .env
     environment:
       DB_SERVER_HOST: "${DB_SERVER_HOST:-postgres17}"
       DB_SERVER_PORT: "${DB_SERVER_PORT:-5432}"
@@ -15,59 +14,41 @@ services:
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-dummy-password}"
       POSTGRES_USE_IMPLICIT_SEARCH_PATH: "true"
       POSTGRES_USER: "${POSTGRES_USER:-zabbix}"
-      TZ: ${TZ:-America/Sao_Paulo}
       ZBX_DEBUGLEVEL: "${ZBX_DEBUGLEVEL:-3}"
       ZBX_ENABLE_SNMP_TRAPS: true
       ZBX_SNMPTRAPPERFILE: "/var/lib/zabbix/snmptraps/snmptraps.log"
       ZBX_STARTSNMPTRAPPER: "1"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     hostname: "zabbix-server"
     image: zabbix/zabbix-server-pgsql:alpine-latest
-    networks:
-      - docker-services
     ports:
       - "10051:10051" # Listens for incoming connections from Zabbix agents (Trapper) and proxies.
-    restart: unless-stopped
     volumes:
       - /mnt/sda1/docker/volumes/zabbix/mibs:/var/lib/zabbix/mibs
       - /mnt/sda1/docker/volumes/zabbix/snmptraps:/var/lib/zabbix/snmptraps
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
   zabbix-snmp:
+    container_name: zabbix-snmp
     extends:
       file: ../compose.yaml
       service: base
-    env_file:
-      - path: .env
     environment:
-      TZ: ${TZ:-America/Sao_Paulo}
       ZBX_DEBUGLEVEL: "${ZBX_DEBUGLEVEL:-3}"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     hostname: "zabbix-snmp"
     image: zabbix/zabbix-snmptraps:alpine-latest
-    networks:
-      - docker-services
     ports:
       - "162:1162/udp" # For receiving SNMP traps (if used).
-    restart: unless-stopped
     volumes:
       - /mnt/sda1/docker/volumes/zabbix/mibs:/var/lib/zabbix/mibs
       - /mnt/sda1/docker/volumes/zabbix/snmptrapd_config:/var/lib/zabbix/snmptrapd_config
       - /mnt/sda1/docker/volumes/zabbix/snmptraps:/var/lib/zabbix/snmptraps
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
   zabbix-web:
+    container_name: zabbix-web
     extends:
       file: ../compose.yaml
       service: base
     depends_on:
       - zabbix-server
-    env_file:
-      - path: .env
     environment:
       DB_SERVER_HOST: "${DB_SERVER_HOST:-postgres17}"
       DB_SERVER_PORT: "${DB_SERVER_PORT:-5432}"
@@ -77,34 +58,24 @@ services:
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-dummy-password}"
       POSTGRES_USE_IMPLICIT_SEARCH_PATH: "true"
       POSTGRES_USER: "${POSTGRES_USER:-zabbix}"
-      TZ: ${TZ:-America/Sao_Paulo}
       ZBX_DEBUGLEVEL: "${ZBX_DEBUGLEVEL:-3}"
       ZBX_ENABLE_SNMP_TRAPS: "${ZBX_ENABLE_SNMP_TRAPS:-true}"
       ZBX_LANGUAGE: "pt_BR"
       ZBX_SERVER_HOST: "zabbix-server"
       ZBX_SERVER_NAME: "zabbix-server"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     hostname: "zabbix-web"
     image: zabbix/zabbix-web-nginx-pgsql:alpine-latest
-    networks:
-      - docker-services
     ports:
       - "9380:8080" # Zabbix Web Interface (HTTP)
       - "9343:8443" # Zabbix Web Interface (HTTPS)
-    restart: unless-stopped
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
   zabbix-agent2:
+    container_name: zabbix-agent2
     extends:
       file: ../compose.yaml
       service: base
     depends_on:
       - zabbix-server
-    env_file:
-      - path: .env
     environment:
       ZBX_ACTIVE_ALLOW: "false"
       ZBX_DEBUGLEVEL: "${ZBX_DEBUGLEVEL:-3}"
@@ -112,25 +83,13 @@ services:
       ZBX_PASSIVE_ALLOW: "true"
       ZBX_SERVER_HOST: "zabbix-server"
       ZBX_SERVER_PORT: "10051"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     hostname: "${HOSTNAME:-docker-host}"
     image: zabbix/zabbix-agent2:alpine-latest
-    networks:
-      - docker-services
     pid: "host"
     privileged: true
-    restart: unless-stopped
     user: "0:0"
     volumes:
       - /:/hostfs:ro
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
-
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

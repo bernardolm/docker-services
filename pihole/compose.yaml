@@ -13,9 +13,6 @@ services:
     container_name: pihole
     dns:
       - 1.1.1.1
-    env_file:
-      - ../.env
-      - .env
     environment:
       # FTLCONF_debug_aliasclients: true
       # FTLCONF_debug_all: false # otherwise, the other debugging settings will not be respected
@@ -68,9 +65,6 @@ services:
       FTLCONF_webserver_interface_boxed: false
       PIHOLE_GID: "$GID"
       PIHOLE_UID: "$UID"
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     hostname: pihole
     image: pihole/pihole:latest
     networks:
@@ -78,14 +72,9 @@ services:
         ipv4_address: "${PIHOLE_STATIC_IP}"
     ports:
       - 80:80/tcp # HTTP
-    restart: unless-stopped
     volumes:
       - /mnt/sda1/docker/volumes/pihole/etc_pihole:/etc/pihole
       - ./config/adlists.list:/etc/pihole/adlists.list:ro
       - ./dnsmasq.d:/etc/dnsmasq.d:ro
       - ./scripts:/scripts
 
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

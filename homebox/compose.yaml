@@ -4,29 +4,15 @@ services:
       file: ../compose.yaml
       service: base
     container_name: homebox
-    env_file:
-      - path: .env
     environment:
       HBOX_AUTH_API_KEY_PEPPER: ${HBOX_AUTH_API_KEY_PEPPER}
       # HBOX_LOG_FORMAT: text
       HBOX_LOG_LEVEL: ${HBOX_LOG_LEVEL:-info}
       HBOX_OPTIONS_ALLOW_ANALYTICS: false
       # HBOX_WEB_MAX_UPLOAD_SIZE: 10
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: ghcr.io/sysadminsmedia/homebox:latest-rootless
-    networks:
-      - docker-services
     ports:
       - 7745:7745
-    restart: unless-stopped
     volumes:
       - /mnt/sda1/docker/volumes/homebox/data:/data
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

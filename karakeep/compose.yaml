@@ -5,8 +5,6 @@ services:
       file: ../compose.yaml
       service: base
     container_name: karakeep
-    env_file:
-      - path: .env
     environment:
       ASSETS_DIR: /assets
       BROWSER_WEB_URL: http://chrome:9222
@@ -35,18 +33,10 @@ services:
       OTEL_TRACING_ENABLED: false
       PORT: 3050
       REDIS_HOST: ${REDIS_HOST:-}
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: ghcr.io/karakeep-app/karakeep:release
-    networks:
-      - docker-services
     ports:
       - 3050:3050
-    restart: unless-stopped
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - /mnt/sda1/docker/volumes/karakeep/assets:/assets
       - /mnt/sda1/docker/volumes/karakeep/data:/data
 
@@ -55,8 +45,6 @@ services:
       file: ../compose.yaml
       service: base
     container_name: meilisearch
-    env_file:
-      - path: .env
     environment:
       MEILI_ENV: production
       MEILI_EXPERIMENTAL_ENABLE_METRICS: false
@@ -69,36 +57,14 @@ services:
       MEILI_MAX_INDEXING_MEMORY: ${MEILI_MAX_INDEXING_MEMORY:-}
       MEILI_MAX_INDEXING_THREADS: ${MEILI_MAX_INDEXING_THREADS:-}
       MEILI_NO_ANALYTICS: true
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: getmeili/meilisearch
-    networks:
-      - docker-services
-    restart: unless-stopped
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - /mnt/sda1/docker/volumes/meilisearch/meili_data:/meili_data
 
   chrome:
+    extends:
+      file: ../compose.yaml
+      service: base
     command: [ chromium-browser, "--headless", "--disable-gpu", "--no-sandbox", "--remote-debugging-address=0.0.0.0", "--remote-debugging-port=9222", "--enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb", "--disable-dev-shm-usage", "--hide-scrollbars" ]
     container_name: chrome
-    env_file:
-      - path: .env
-    environment:
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: zenika/alpine-chrome:latest
-    networks:
-      - docker-services
-    restart: unless-stopped
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
-
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

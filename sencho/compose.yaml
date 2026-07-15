@@ -4,32 +4,18 @@ services:
       file: ../compose.yaml
       service: base
     container_name: sencho
-    env_file:
-      - path: .env
     environment:
       COMPOSE_DIR: /mnt/sda1/workspaces/bernardolm/docker-services
       PGID: 1000
       PUID: 1000
       SENCHO_PUBLIC_URL: ${SENCHO_PUBLIC_URL:-}
       SENCHO_USER: sencho
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: saelix/sencho:latest
-    networks:
-      - docker-services
     ports:
       - "1852:1852"
-    restart: unless-stopped
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - /mnt/sda1/docker/volumes:/mnt/sda1/docker/volumes
       - /mnt/sda1/workspaces/bernardolm/docker-services:/mnt/sda1/workspaces/bernardolm/docker-services
       - /var/run/docker.sock:/var/run/docker.sock
       - /mnt/sda1/docker/volumes/sencho/data:/app/data
 
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

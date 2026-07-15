@@ -5,27 +5,13 @@ services:
       service: base
     command: "-config.expand-env=true -config.file=/mnt/config/config.yml"
     container_name: loki
-    env_file:
-      - path: .env
     environment:
       LOKI_LOG_LEVEL: "${LOKI_LOG_LEVEL:-info}"
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: grafana/loki:latest
-    networks:
-      - docker-services
     ports:
       - "3100:3100"
       - "9095:9095"
-    restart: unless-stopped
     volumes:
       - /mnt/sda1/docker/volumes/loki:/loki
       - ./config/config.yml:/mnt/config/config.yml:ro
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

@@ -4,8 +4,6 @@ services:
     extends:
       file: ../compose.yaml
       service: base
-    env_file:
-      - path: .env
     environment:
       GF_AUTH_GOOGLE_ALLOW_SIGN_UP: "${GF_AUTH_GOOGLE_ALLOW_SIGN_UP:-false}"
       GF_AUTH_GOOGLE_CLIENT_ID: "${GF_AUTH_GOOGLE_CLIENT_ID}"
@@ -16,22 +14,11 @@ services:
       GF_PLUGINS_PREINSTALL: "grafana-simple-json-datasource"
       GF_SERVER_DOMAIN: "${GF_SERVER_DOMAIN:-grafana.yourdomain.com}"
       GF_SERVER_ROOT_URL: "${GF_SERVER_ROOT_URL:-http://my.grafana.server/}"
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: grafana/grafana-oss:latest
-    networks:
-      - docker-services
     ports:
       - "3000:3000"
-    restart: unless-stopped
     volumes:
       - ./config/grafana.ini:/etc/grafana/grafana.ini:ro
       - ./config/provisioning:/etc/grafana/provisioning:ro
       - /mnt/sda1/docker/volumes/grafana:/var/lib/grafana
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
 
-networks:
-  docker-services:
-    external: true

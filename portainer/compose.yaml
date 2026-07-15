@@ -5,27 +5,12 @@ services:
       file: ../compose.yaml
       service: base
     container_name: portainer
-    env_file:
-      - path: .env
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: portainer/portainer-ce:lts
-    networks:
-      - docker-services
     ports:
       - 8000:8000 # Remove if you do not intend to use Edge Agents
       - 9000:9000
       - 9443:9443
-    restart: unless-stopped
-    sysctls:
-      - net.ipv6.conf.all.disable_ipv6=1
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - /var/run/docker.sock:/var/run/docker.sock
       - /mnt/sda1/docker/volumes/portainer/data:/data
 
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

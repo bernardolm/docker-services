@@ -9,26 +9,11 @@ services:
       - "--loglevel"
       - "${REDIS_LOG_LEVEL:-notice}"
     container_name: redis
-    env_file:
-      - path: .env
     environment:
       SKIP_FIX_PERMS: 1
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: redis:alpine
-    networks:
-      - docker-services
     ports:
       - "6379:6379"
-    restart: unless-stopped
     volumes:
       - ./config/redis.conf:/usr/local/etc/redis/redis.conf:ro
       - /mnt/sda1/docker/volumes/redis/data:/data
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
-
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

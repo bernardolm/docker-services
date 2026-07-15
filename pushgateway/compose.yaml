@@ -1,5 +1,6 @@
 services:
   pushgateway:
+    container_name: pushgateway
     extends:
       file: ../compose.yaml
       service: base
@@ -7,24 +8,8 @@ services:
       - "--log.level=${PUSHGATEWAY_LOG_LEVEL:-info}"
       - "--persistence.file=/pushgateway/persistence.store"
       - "--web.external-url=https://pushgateway.my-domain.com"
-    env_file:
-      - path: .env
-    environment:
-      TZ: ${TZ:-America/Sao_Paulo}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     image: prom/pushgateway:latest
-    networks:
-      - docker-services
     ports:
       - "9091:9091"
-    restart: unless-stopped
     volumes:
       - /mnt/sda1/docker/volumes/pushgateway:/pushgateway
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
-
-networks:
-  docker-services:
-    external: true
-    enable_ipv6: false

@@ -5,34 +5,19 @@ services:
       service: base
     container_name: zigbee2mqtt
     devices:
-      # - /dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X0000000000000000-if00:/dev/ttyACM0
       - /dev/ttyACM0:/dev/ttyACM0
-    env_file:
-      - ../.env
-      - .env
     environment:
-      TZ: ${TZ:-America/Sao_Paulo}
       Z2M_WATCHDOG: default
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     group_add:
       - dialout
     image: ghcr.io/koenkk/zigbee2mqtt:latest
-    networks:
-      - docker-services
     ports:
       - 38080:38080
     privileged: true
-    restart: unless-stopped
     volumes:
       - ./config/configuration.yaml:/app/data/configuration.yaml
       - ./config/devices.yaml:/app/data/devices.yaml:ro
       - ./images:/app/images:ro
       - /mnt/sda1/docker/volumes/zigbee2mqtt/data:/app/data
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - /run/udev:/run/udev:ro
 
-networks:
-  docker-services:
-    external: true
