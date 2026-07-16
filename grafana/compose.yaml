@@ -3,6 +3,7 @@ services:
   init-volumes:
     command: chmod -R ugo+rwX /var/lib/grafana
     image: alpine
+    network_mode: none
     user: root
     volumes:
       - var_lib_grafana:/var/lib/grafana

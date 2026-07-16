@@ -3,6 +3,7 @@ services:
   init-volumes:
     command: chmod -R ugo+rwX /app/data /app/obsidian-app /vaults
     image: alpine
+    network_mode: none
     user: root
     volumes:
       - app_data:/app/data

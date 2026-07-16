@@ -3,6 +3,7 @@ services:
   init-volumes:
     command: chmod -R ugo+rwX /data
     image: alpine
+    network_mode: none
     user: root
     volumes:
       - data:/data
