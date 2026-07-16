@@ -1,20 +1,39 @@
 services:
 
+  init-volumes:
+    command: chmod -R ugo+rwX /siyuan/workspace
+    image: alpine
+    network_mode: none
+    user: root
+    volumes:
+      - siyuan_workspace:/siyuan/workspace
+
   siyuan:
-    extends:
-      file: ../_base/compose.yaml
-      service: base
     command: serve
     container_name: siyuan
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     environment:
       SIYUAN_ACCESS_AUTH_CODE_BYPASS: ${SIYUAN_ACCESS_AUTH_CODE_BYPASS:-false}
-      PGID: 1000
-      PUID: 1000
       SIYUAN_ACCESS_AUTH_CODE: ${SIYUAN_ACCESS_AUTH_CODE:-}
       SIYUAN_LANG: pt-BR
       SIYUAN_WORKSPACE_PATH: /siyuan/workspace
-    image: b3log/siyuan
+    extends:
+      file: ../_base/compose.yaml
+      service: base
+    image: b3log/siyuan:latest
+    networks:
+      - docker-services
     ports:
       - 6806:6806
     volumes:
-      - /mnt/sda1/docker/volumes/siyuan/workspace:/siyuan/workspace
+      - siyuan_workspace:/siyuan/workspace
+
+volumes:
+  siyuan_workspace:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services
