@@ -26,7 +26,7 @@ services:
     networks:
       - docker-services
     ports:
-      - "6379:6379"
+      - 6379:6379
     volumes:
       - ./config/redis.conf:/usr/local/etc/redis/redis.conf:ro
       - data:/data

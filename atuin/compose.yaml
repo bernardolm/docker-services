@@ -25,7 +25,7 @@ services:
     networks:
       - docker-services
     ports:
-      - "${ATUIN_PORT:-8888}:${ATUIN_PORT:-8888}"
+      - ${ATUIN_PORT:-8888}:${ATUIN_PORT:-8888}
     volumes:
       - data:/data
 

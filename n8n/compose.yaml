@@ -13,9 +13,9 @@ services:
     container_name: n8n
     <<: *shared
     ports:
-      - "5679:5679"
-      - "5680:5680"
-      - "5678:5678"
+      - 5679:5679
+      - 5680:5680
+      - 5678:5678
 
   n8n-worker:
     container_name: n8n-worker

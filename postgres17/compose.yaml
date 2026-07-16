@@ -29,7 +29,7 @@ services:
     networks:
       - docker-services
     ports:
-      - "5432:5432"
+      - 5432:5432
     volumes:
       - ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
       - var_lib_postgresql_data:/var/lib/postgresql/data

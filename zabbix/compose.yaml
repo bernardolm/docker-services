@@ -21,7 +21,7 @@ services:
     hostname: "zabbix-server"
     image: zabbix/zabbix-server-pgsql:alpine-latest
     ports:
-      - "10051:10051" # Listens for incoming connections from Zabbix agents (Trapper) and proxies.
+      - 10051:10051 # Listens for incoming connections from Zabbix agents (Trapper) and proxies.
     volumes:
       - /mnt/sda1/docker/volumes/zabbix/mibs:/var/lib/zabbix/mibs
       - /mnt/sda1/docker/volumes/zabbix/snmptraps:/var/lib/zabbix/snmptraps
@@ -36,7 +36,7 @@ services:
     hostname: "zabbix-snmp"
     image: zabbix/zabbix-snmptraps:alpine-latest
     ports:
-      - "162:1162/udp" # For receiving SNMP traps (if used).
+      - 162:1162/udp # For receiving SNMP traps (if used).
     volumes:
       - /mnt/sda1/docker/volumes/zabbix/mibs:/var/lib/zabbix/mibs
       - /mnt/sda1/docker/volumes/zabbix/snmptrapd_config:/var/lib/zabbix/snmptrapd_config
@@ -66,8 +66,8 @@ services:
     hostname: "zabbix-web"
     image: zabbix/zabbix-web-nginx-pgsql:alpine-latest
     ports:
-      - "9380:8080" # Zabbix Web Interface (HTTP)
-      - "9343:8443" # Zabbix Web Interface (HTTPS)
+      - 9380:8080 # Zabbix Web Interface (HTTP)
+      - 9343:8443 # Zabbix Web Interface (HTTPS)
 
   zabbix-agent2:
     container_name: zabbix-agent2

@@ -16,6 +16,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-linkwarden}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres17}:5432/${POSTGRES_DBNAME:-linkwarden}
       MEILI_MASTER_KEY: '${MEILI_MASTER_KEY}'
+      NEXTAUTH_SECRET: '${NEXTAUTH_SECRET}'
     extends:
       file: ../_base/compose.yaml
       service: base
@@ -23,7 +24,7 @@ services:
     networks:
       - docker-services
     ports:
-      - "13276:3000"
+      - 13276:3000
     volumes:
       - ./config/linkwarden.conf:/usr/local/etc/linkwarden/linkwarden.conf:ro
       - data_data:/data/data

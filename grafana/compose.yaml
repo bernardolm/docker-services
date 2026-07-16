@@ -18,9 +18,9 @@ services:
       GF_AUTH_GOOGLE_CLIENT_SECRET: "${GF_AUTH_GOOGLE_CLIENT_SECRET:-}"
       GF_AUTH_GOOGLE_ENABLED: "${GF_AUTH_GOOGLE_ENABLED:-false}"
       GF_DATABASE_URL: "postgres://${DB_USER:-grafana}:${DB_PASSWORD:-dummy-password}@${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME:-grafana}?search_path=${DB_SCHEMA:-public}&sslmode=disable"
-      GF_LOG_LEVEL: "${GF_LOG_LEVEL:-info}"
+      GF_LOG_LEVEL: "${GF_LOG_LEVEL:-warn}"
       GF_PLUGINS_PREINSTALL: "grafana-simple-json-datasource"
-      GF_SERVER_DOMAIN: "${GF_SERVER_DOMAIN:-grafana.yourdomain.com}"
+      GF_SERVER_DOMAIN: "${GF_SERVER_DOMAIN:-my.grafana.server}"
       GF_SERVER_ROOT_URL: "${GF_SERVER_ROOT_URL:-http://my.grafana.server/}"
     extends:
       file: ../_base/compose.yaml
@@ -29,7 +29,7 @@ services:
     networks:
       - docker-services
     ports:
-      - "3000:3000"
+      - 3000:3000
     volumes:
       - ./config/grafana.ini:/etc/grafana/grafana.ini:ro
       - ./config/provisioning:/etc/grafana/provisioning:ro

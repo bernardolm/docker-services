@@ -10,6 +10,6 @@ services:
       - "--web.external-url=https://pushgateway.my-domain.com"
     image: prom/pushgateway:latest
     ports:
-      - "9091:9091"
+      - 9091:9091
     volumes:
       - /mnt/sda1/docker/volumes/pushgateway:/pushgateway

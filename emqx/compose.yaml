@@ -22,11 +22,11 @@ services:
     networks:
       - docker-services
     ports:
-      - "1883:1883"
-      # - "8083:8083"
-      # - "8084:8084"
-      # - "8883:8883"
-      # - "18083:18083"
+      - 1883:1883
+      # - 8083:8083
+      # - 8084:8084
+      # - 8883:8883
+      # - 18083:18083
     volumes:
       - ./config/emqx.conf:/etc/emqx/emqx.conf:ro
       - opt_emqx_data:/opt/emqx/data

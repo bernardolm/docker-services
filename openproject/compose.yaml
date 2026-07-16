@@ -29,7 +29,7 @@ services:
       WEB_CONCURRENCY: ${WEB_CONCURRENCY:-1}
     image: openproject/openproject:17-slim
     ports:
-      - "18230:8080"
+      - 18230:8080
     volumes:
       - /mnt/sda1/docker/volumes/openproject:/var/openproject
       # - "${GCP_CERTS_PATH:-/path/to/ssl/certs}:/tmp/ssl/gcp-cloud-sql:ro"

@@ -11,7 +11,7 @@ services:
     container_name: prometheus
     image: prom/prometheus:v3.10.0-distroless
     ports:
-      - "9090:9090"
+      - 9090:9090
     volumes:
       - /mnt/sda1/docker/volumes/prometheus:/prometheus
       - ./config:/etc/prometheus:ro

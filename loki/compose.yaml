@@ -1,16 +1,37 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /loki
+    image: alpine
+    user: root
+    volumes:
+      - loki:/loki
+
   loki:
+    command: "-config.expand-env=true -config.file=/mnt/config/config.yml"
+    container_name: loki
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    environment:
+      LOKI_LOG_LEVEL: "${LOKI_LOG_LEVEL:-info}"
     extends:
       file: ../_base/compose.yaml
       service: base
-    command: "-config.expand-env=true -config.file=/mnt/config/config.yml"
-    container_name: loki
-    environment:
-      LOKI_LOG_LEVEL: "${LOKI_LOG_LEVEL:-info}"
     image: grafana/loki:latest
+    networks:
+      - docker-services
     ports:
-      - "3100:3100"
-      - "9095:9095"
+      - 3100:3100 # http
+      # - 9095:9095 # grpc
     volumes:
-      - /mnt/sda1/docker/volumes/loki:/loki
+      - loki:/loki
       - ./config/config.yml:/mnt/config/config.yml:ro
+
+volumes:
+  loki:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services
