@@ -14,8 +14,8 @@ services:
         condition: service_completed_successfully
     environment:
       GF_AUTH_GOOGLE_ALLOW_SIGN_UP: "${GF_AUTH_GOOGLE_ALLOW_SIGN_UP:-false}"
-      GF_AUTH_GOOGLE_CLIENT_ID: "${GF_AUTH_GOOGLE_CLIENT_ID}"
-      GF_AUTH_GOOGLE_CLIENT_SECRET: "${GF_AUTH_GOOGLE_CLIENT_SECRET}"
+      GF_AUTH_GOOGLE_CLIENT_ID: "${GF_AUTH_GOOGLE_CLIENT_ID:-}"
+      GF_AUTH_GOOGLE_CLIENT_SECRET: "${GF_AUTH_GOOGLE_CLIENT_SECRET:-}"
       GF_AUTH_GOOGLE_ENABLED: "${GF_AUTH_GOOGLE_ENABLED:-false}"
       GF_DATABASE_URL: "postgres://${DB_USER:-grafana}:${DB_PASSWORD:-dummy-password}@${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME:-grafana}?search_path=${DB_SCHEMA:-public}&sslmode=disable"
       GF_LOG_LEVEL: "${GF_LOG_LEVEL:-info}"

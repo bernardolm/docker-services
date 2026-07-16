@@ -21,7 +21,7 @@ services:
       SENCHO_MESH_SUBNET: 172.42.0.0/24
       SENCHO_PRIMARY_URL: http://192.168.0.42:1852
       SENCHO_PUBLIC_URL: http://192.168.0.42:1852
-      # SENCHO_USER: sencho
+      SENCHO_USER: sencho # Set SENCHO_USER=sencho to drop (root) privileges
     image: saelix/sencho:latest
     networks:
       - docker-services
