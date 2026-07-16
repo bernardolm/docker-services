@@ -1,17 +1,38 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /data
+    image: alpine
+    user: root
+    volumes:
+      - data:/data
+
   homebox:
+    container_name: homebox
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    environment:
+      # HBOX_LOG_FORMAT: text
+      # HBOX_WEB_MAX_UPLOAD_SIZE: 10
+      HBOX_AUTH_API_KEY_PEPPER: ${HBOX_AUTH_API_KEY_PEPPER}
+      HBOX_LOG_LEVEL: ${HBOX_LOG_LEVEL:-info}
+      HBOX_OPTIONS_ALLOW_ANALYTICS: false
     extends:
       file: ../_base/compose.yaml
       service: base
-    container_name: homebox
-    environment:
-      HBOX_AUTH_API_KEY_PEPPER: ${HBOX_AUTH_API_KEY_PEPPER}
-      # HBOX_LOG_FORMAT: text
-      HBOX_LOG_LEVEL: ${HBOX_LOG_LEVEL:-info}
-      HBOX_OPTIONS_ALLOW_ANALYTICS: false
-      # HBOX_WEB_MAX_UPLOAD_SIZE: 10
     image: ghcr.io/sysadminsmedia/homebox:latest-rootless
+    networks:
+      - docker-services
     ports:
       - 7745:7745
     volumes:
-      - /mnt/sda1/docker/volumes/homebox/data:/data
+      - data:/data
+
+volumes:
+  data:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

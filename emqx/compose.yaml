@@ -19,6 +19,8 @@ services:
       file: ../_base/compose.yaml
       service: base
     image: emqx/emqx:latest
+    networks:
+      - docker-services
     ports:
       - "1883:1883"
       # - "8083:8083"
