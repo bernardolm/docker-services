@@ -1,12 +1,38 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /app/data /app/obsidian-app /vaults
+    image: alpine
+    user: root
+    volumes:
+      - app_data:/app/data
+      - app_obsidian_app:/app/obsidian-app
+      - vaults:/vaults
+
   obsidian:
+    container_name: obsidian
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     extends:
       file: ../_base/compose.yaml
       service: base
-    container_name: obsidian
-    image: lscr.io/linuxserver/obsidian:latest
+    image: nobbe/ignis:latest
+    networks:
+      - docker-services
     ports:
-      - 3790:3000/tcp
-      - 3791:3001/tcp
+      - 13790:8080/tcp
     volumes:
-      - /mnt/sda1/docker/volumes/loki/config:/config
+      - app_data:/app/data
+      - app_obsidian_app:/app/obsidian-app
+      - vaults:/vaults
+
+volumes:
+  app_data:
+  app_obsidian_app:
+  vaults:
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

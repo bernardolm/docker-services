@@ -14,14 +14,14 @@ ifeq ($(CURDIR_FOLDER),docker-services)
 	exit 1
 endif
 
-CONTAINER_NAME_SUFFIX?=$
+# CONTAINER_NAME_SUFFIX?=$
 CONTAINER_NAME?=${CURDIR_FOLDER}
-GID=$(shell id -g)
-HOSTNAME=$(shell uname -n | cut -d. -f1)
+# GID=$(shell id -g)
+# HOSTNAME=$(shell uname -n | cut -d. -f1)
 POST_START_SCRIPT="$(CURDIR)/post.sh"
 PRE_START_SCRIPT="$(CURDIR)/pre.sh"
-UID=$(shell id -u)
-WORKDIR=${DOCKER_VOLUMES_ROOT_PATH}/${CONTAINER_NAME}
+# UID=$(shell id -u)
+# WORKDIR=${DOCKER_VOLUMES_ROOT_PATH}/${CONTAINER_NAME}
 
 reset:
 	@reset
@@ -29,15 +29,15 @@ reset:
 
 info:
 	@echo "> managing ${CONTAINER_NAME} from docker containers"
-	@echo CONTAINER_NAME_SUFFIX: ${CONTAINER_NAME_SUFFIX}
+# 	@echo CONTAINER_NAME_SUFFIX: ${CONTAINER_NAME_SUFFIX}
 	@echo CURDIR: ${CURDIR}
-	@echo DOCKER_VOLUMES_ROOT_PATH: ${DOCKER_VOLUMES_ROOT_PATH}
-	@echo GID: ${GID}
-	@echo HOSTNAME: ${HOSTNAME}
+# 	@echo DOCKER_VOLUMES_ROOT_PATH: ${DOCKER_VOLUMES_ROOT_PATH}
+# 	@echo GID: ${GID}
+# 	@echo HOSTNAME: ${HOSTNAME}
 	@echo POST_START_SCRIPT: ${POST_START_SCRIPT}
 	@echo PRE_START_SCRIPT: ${PRE_START_SCRIPT}
-	@echo UID: ${UID}
-	@echo WORKDIR: ${WORKDIR}
+# 	@echo UID: ${UID}
+# 	@echo WORKDIR: ${WORKDIR}
 
 stop:
 	@echo "> stopping container"
@@ -47,10 +47,10 @@ remove: stop
 	@echo "> removing container"
 	@docker compose rm -f
 
-clear: remove
-	@echo "> remember: minimum depth may vary, check the structure in '${WORKDIR}' to clear correct paths"
-	@if [ ! -f "${WORKDIR}" ]; then mkdir -p "${WORKDIR}" ; fi
-	@sudo chmod -R ugo+rwX "${WORKDIR}"
+# clear: remove
+# 	@echo "> remember: minimum depth may vary, check the structure in '${WORKDIR}' to clear correct paths"
+# 	@if [ ! -f "${WORKDIR}" ]; then mkdir -p "${WORKDIR}" ; fi
+# 	@sudo chmod -R ugo+rwX "${WORKDIR}"
 
 pre:
 	@echo "> checking pre start script... "
