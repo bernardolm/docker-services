@@ -27,11 +27,9 @@ Configuração global:
 
 Alvos atuais:
 
-- `cloudflared:20241`
 - `grafana:3000`
 - `loki:3100`
 - `prometheus:9090`
-- `promtail:19080`
 - `pushgateway:9091`
 
 Para adicionar um alvo, crie um novo arquivo `*.yml` em `config/scrape_configs/`.
