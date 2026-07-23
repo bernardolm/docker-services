@@ -1,18 +1,35 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /data
+    image: alpine
+    network_mode: none
+    user: root
+    volumes:
+      - data:/data
+
   pushgateway:
+    command:
+      - "--log.level=${PUSHGATEWAY_LOG_LEVEL:-info}"
+      - "--persistence.file=/data/persistence.store"
+      - "--web.external-url=https://pushgateway.my-domain.com"
     container_name: pushgateway
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     extends:
       file: ../_base/compose.yaml
       service: base
-    command:
-      - "--log.level=${PUSHGATEWAY_LOG_LEVEL:-info}"
-      - "--persistence.file=/pushgateway/persistence.store"
-      - "--web.external-url=https://pushgateway.my-domain.com"
     image: prom/pushgateway:latest
+    networks:
+      - docker-services
     ports:
       - 9091:9091
     volumes:
-      - /mnt/sda1/docker/volumes/pushgateway:/pushgateway
+      - data:/data
+
+volumes:
+  data:
 
 networks:
   docker-services:
