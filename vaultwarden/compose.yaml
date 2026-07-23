@@ -1,21 +1,47 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /data1
+    image: alpine
+    network_mode: none
+    user: root
+    volumes:
+      - data:/data1
+
   vaultwarden:
     container_name: vaultwarden
-    extends:
-      file: ../_base/compose.yaml
-      service: base
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     environment:
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-dummy-token}"
       DOMAIN: "${DOMAIN:-https://my-vw.site.com}"
       LOG_LEVEL: "${LOG_LEVEL:-info}"
       RUST_LOG: "${RUST_LOG:-info}"
       SIGNUPS_ALLOWED: "${SIGNUPS_ALLOWED:-false}"
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
       WEBSOCKET_ENABLED: true
+    extends:
+      file: ../_base/compose.yaml
+      service: base
     image: vaultwarden/server:latest
+    networks:
+      - docker-services
     ports:
       - 19380:80
       - 19443:443
     volumes:
       - /mnt/sda1/docker/volumes/vaultwarden/data:/data
+      - data:/data1
+
+volumes:
+  data:
 
 networks:
   docker-services:
