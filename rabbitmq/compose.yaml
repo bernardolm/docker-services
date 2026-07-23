@@ -1,13 +1,12 @@
 services:
 
   init-volumes:
-    command: chmod -R ugo+rwX /extra-plugins /var/lib/rabbitmq
+    command: chmod -R ugo+rwX /var/lib/rabbitmq/mnesia
     image: alpine
     network_mode: none
     user: root
     volumes:
-      - extra_plugins:/extra-plugins
-      - var_lib_rabbitmq:/var/lib/rabbitmq
+      - var_lib_rabbitmq_mnesia:/var/lib/rabbitmq/mnesia
 
   rabbitmq:
     container_name: rabbitmq
@@ -18,14 +17,9 @@ services:
       RABBITMQ_DEFAULT_PASS: "${RABBITMQ_DEFAULT_PASS:-dummy-password}"
       RABBITMQ_DEFAULT_USER: "${RABBITMQ_DEFAULT_USER:-guest}"
       RABBITMQ_DEFAULT_VHOST: /
-      RABBITMQ_MANAGEMENT_SSL_CACERTFILE:
-      RABBITMQ_MANAGEMENT_SSL_CERTFILE:
-      RABBITMQ_MANAGEMENT_SSL_KEYFILE:
-      RABBITMQ_PLUGINS_DIR: "/extra-plugins:/opt/rabbitmq/plugins"
+      RABBITMQ_ENABLED_PLUGINS_FILE: /etc/rabbitmq/enabled_plugins
+      RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_ERLANG_COOKIE:-YourSecretCookieValueHere}
       RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: '-rabbit ssl_listeners [] -rabbitmq_management listener [{port,15672}]'
-      RABBITMQ_SSL_CACERTFILE:
-      RABBITMQ_SSL_CERTFILE:
-      RABBITMQ_SSL_KEYFILE:
     extends:
       file: ../_base/compose.yaml
       service: base
@@ -38,12 +32,10 @@ services:
     volumes:
       - ./config/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
       - ./config/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
-      - extra_plugins:/extra-plugins
-      - var_lib_rabbitmq:/var/lib/rabbitmq
+      - var_lib_rabbitmq_mnesia:/var/lib/rabbitmq/mnesia
 
 volumes:
-  extra_plugins:
-  var_lib_rabbitmq:
+  var_lib_rabbitmq_mnesia:
 
 networks:
   docker-services:
