@@ -1,17 +1,16 @@
 # AGENTS
 
-## Submódulos Git
+## Git commit
 
-- Submódulos Git nunca recebem alterações solicitadas.
-- Aplique as edições solicitadas apenas no repositório principal.
-- Se uma solicitação exigir alterações em submódulos, pare e peça orientação explícita.
+- Não altere o conteúdo dos arquivos.
+- Faça os commits em uma sequência lógica de micro commits onde as mudanças sejam agrupadas em commits com contextos em comum.
+- Use mensagens dos commits em en-US.
 
 ## Segurança da árvore de trabalho
 
-- Nunca desfaça, redefina, restaure, descarte, sobrescreva ou altere de qualquer outra forma uma mudança na árvore de trabalho que não tenha sido feita pelo próprio agente.
-- Se a árvore de trabalho contiver alterações do usuário ou se a autoria de uma alteração não estiver clara, pare e peça orientação explícita antes de tocá-la.
+- Nunca altere arquivos em git stage. Quando for solicitado git commit, peça para o usuário liberar o git stage antes.
 
 ## Escopo das alterações
 
-- Não adicione nenhum item “nice to have” sem consultar o usuário primeiro.
+- Não adicione nenhum item "nice to have" sem consultar o usuário primeiro.
 - Faça apenas mudanças diretamente necessárias para a solicitação atual.
