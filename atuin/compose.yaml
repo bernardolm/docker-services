@@ -15,11 +15,11 @@ services:
       init-volumes:
         condition: service_completed_successfully
     environment:
-      ATUIN_HOST: "${ATUIN_HOST:-0.0.0.0}"
-      ATUIN_PORT: ${ATUIN_PORT:-8888}
+      ATUIN_HOST: ${ATUIN_HOST:-0.0.0.0}
       ATUIN_OPEN_REGISTRATION: ${ATUIN_OPEN_REGISTRATION:-false}
       ATUIN_DB_URI: "${ATUIN_DB_URI:-sqlite:///data/atuin.db}"
-      RUST_LOG: "${RUST_LOG:-info,atuin_server=info}"
+      # ATUIN_DB_URI: postgres://atuin:your_secure_db_password_here@atuin-db:5432/atuin
+      RUST_LOG: ${RUST_LOG:-trace}
     extends:
       file: ../_base/compose.yaml
       service: base
@@ -27,7 +27,7 @@ services:
     networks:
       - docker-services
     ports:
-      - ${ATUIN_PORT:-8888}:${ATUIN_PORT:-8888}
+      - 8888:8888
     volumes:
       - data:/data
 
