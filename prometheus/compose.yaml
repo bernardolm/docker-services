@@ -1,20 +1,37 @@
 services:
+
+  init-volumes:
+    command: chmod -R ugo+rwX /data
+    image: alpine
+    network_mode: none
+    user: root
+    volumes:
+      - data:/data
+
   prometheus:
-    extends:
-      file: ../_base/compose.yaml
-      service: base
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
-      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.path=/data"
       - "--web.enable-lifecycle"
       - "--log.level=${PROMETHEUS_LOG_LEVEL:-info}"
     container_name: prometheus
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    extends:
+      file: ../_base/compose.yaml
+      service: base
     image: prom/prometheus:v3.10.0-distroless
+    networks:
+      - docker-services
     ports:
       - 9090:9090
     volumes:
-      - /mnt/sda1/docker/volumes/prometheus:/prometheus
+      - data:/data
       - ./config:/etc/prometheus:ro
+
+volumes:
+  data:
 
 networks:
   docker-services:
