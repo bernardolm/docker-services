@@ -17,11 +17,10 @@ services:
       file: ../_base/compose.yaml
       service: base
     environment:
-      # SENCHO_PUBLIC_URL: ${SENCHO_PUBLIC_URL:-}
-      COMPOSE_DIR: /mnt/sda1/workspaces/bernardolm/docker-services
+      COMPOSE_DIR: ${COMPOSE_DIR}
       SENCHO_MESH_SUBNET: 172.42.0.0/24
-      SENCHO_PRIMARY_URL: http://192.168.0.42:1852
-      SENCHO_PUBLIC_URL: http://192.168.0.42:1852
+      SENCHO_PRIMARY_URL: ${SENCHO_PRIMARY_URL:-}
+      SENCHO_PUBLIC_URL: ${SENCHO_PUBLIC_URL:-}
       SENCHO_USER: sencho # Set SENCHO_USER=sencho to drop (root) privileges
     image: saelix/sencho:latest
     networks:
@@ -29,7 +28,7 @@ services:
     ports:
       - 1852:1852
     volumes:
-      - /mnt/sda1/workspaces/bernardolm/docker-services:/mnt/sda1/workspaces/bernardolm/docker-services
+      - "${COMPOSE_DIR}:${COMPOSE_DIR}"
       - /var/run/docker.sock:/var/run/docker.sock
       - app_data:/app/data
 
