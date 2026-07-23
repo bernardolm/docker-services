@@ -1,6 +1,24 @@
 # Loads default set of integrations (e.g., frontend, history, logbook)
 default_config:
 
+
+homeassistant:
+  unit_system: metric
+  debug: true
+
+
+mobile_app:
+
+
+sun:
+
+
+usb:
+
+
+zeroconf:
+
+
 # Text to speech
 tts:
   - platform: google_translate

@@ -1,4 +1,4 @@
-- alias: amanhecer
+- alias: automation.amanhecer
   triggers:
     - trigger: sun
       event: sunrise
@@ -6,10 +6,10 @@
     - action: scene.turn_on
       metadata: {}
       target:
-        entity_id: scene.luzes_apagadas
+        entity_id: scene.lights_off
       data: {}
   mode: single
-- alias: anoitecer
+- alias: automation.anoitecer
   triggers:
     - trigger: sun
       event: sunset
@@ -17,10 +17,10 @@
     - action: scene.turn_on
       metadata: {}
       target:
-        entity_id: scene.luzes_acesas
+        entity_id: scene.lights_on
       data: {}
   mode: single
-- alias: bernardo saiu de casa
+- alias: automation.bernardo_left_home
   description: ""
   triggers:
     - trigger: zone
@@ -31,15 +31,15 @@
   actions:
     - action: notify.notify
       data:
-        message: bernardo saiu de casa
+        message: 'bernardo saiu de casa'
     - action: notify.send_message
       metadata: {}
       target:
         entity_id: notify.phone_bernardo
       data:
-        message: bernardo saiu de casa
+        message: 'bernardo saiu de casa'
   mode: single
-- alias: bernardo chegou em casa
+- alias: automation.bernardo_enter_home
   description: ""
   triggers:
     - trigger: zone
@@ -50,11 +50,11 @@
   actions:
     - action: notify.notify
       data:
-        message: bernardo chegou em casa
+        message: 'bernardo chegou em casa'
     - action: notify.send_message
       metadata: {}
       target:
         entity_id: notify.phone_bernardo
       data:
-        message: bernardo chegou em casa
+        message: 'bernardo chegou em casa'
   mode: single
