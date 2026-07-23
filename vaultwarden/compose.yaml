@@ -16,3 +16,8 @@ services:
       - 19443:443
     volumes:
       - /mnt/sda1/docker/volumes/vaultwarden/data:/data
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

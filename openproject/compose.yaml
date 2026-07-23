@@ -7,7 +7,7 @@ services:
     environment:
       LANG: "pt_BR.UTF-8"
       OPENPROJECT_ADDITIONAL__HOST__NAMES: "${OPENPROJECT_ADDITIONAL__HOST__NAMES}"
-      OPENPROJECT_DB_URL: "postgresql://${OPENPROJECT_DB_USERNAME:-openproject}:${OPENPROJECT_DB_PASSWORD}@${OPENPROJECT_DB_HOST:-postgres17}:${OPENPROJECT_DB_PORT:-5432}/${OPENPROJECT_DB_NAME:-openproject}?search_path=${OPENPROJECT_DB_SCHEMA:-public}&sslcert=${OPENPROJECT_DB_SSLCERT:-}&sslkey=${OPENPROJECT_DB_SSLKEY:-}&sslmode=${OPENPROJECT_DB_SSLMODE:-disable}&sslrootcert=${OPENPROJECT_DB_SSLROOTCERT:-}&pool=${OPENPROJECT_DB_POOL:-1}"
+      OPENPROJECT_DB_URL: "postgresql://${OPENPROJECT_DB_USERNAME:-openproject}:${OPENPROJECT_DB_PASSWORD}@${OPENPROJECT_DB_HOST:-postgres17}:${OPENPROJECT_DB_PORT:-5432}/${OPENPROJECT_DB_NAME:-openproject}?authentication_timeout=5&reconnect=true&search_path=${OPENPROJECT_DB_SCHEMA:-public}&sslcert=${OPENPROJECT_DB_SSLCERT:-}&sslkey=${OPENPROJECT_DB_SSLKEY:-}&sslmode=${OPENPROJECT_DB_SSLMODE:-disable}&sslrootcert=${OPENPROJECT_DB_SSLROOTCERT:-}&pool=${OPENPROJECT_DB_POOL:-1}"
       OPENPROJECT_DEFAULT__LANGUAGE: "${OPENPROJECT_DEFAULT__LANGUAGE:-pt-BR}"
       OPENPROJECT_GOOD__JOB__MAX_THREADS: ${OPENPROJECT_GOOD__JOB__MAX_THREADS:-1}
       OPENPROJECT_GOOD__JOB__MIN_THREADS: ${OPENPROJECT_GOOD__JOB__MIN_THREADS:-1}
@@ -34,3 +34,7 @@ services:
       - /mnt/sda1/docker/volumes/openproject:/var/openproject
       # - "${GCP_CERTS_PATH:-/path/to/ssl/certs}:/tmp/ssl/gcp-cloud-sql:ro"
 
+networks:
+  docker-services:
+    external: true
+    name: docker-services

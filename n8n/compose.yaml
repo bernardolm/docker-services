@@ -23,3 +23,8 @@ services:
     command: worker
     depends_on:
       - n8n
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services

@@ -20,7 +20,7 @@ services:
       GF_AUTH_GOOGLE_ENABLED: "${GF_AUTH_GOOGLE_ENABLED:-false}"
       GF_DATABASE_URL: "postgres://${DB_USER:-grafana}:${DB_PASSWORD:-dummy-password}@${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME:-grafana}?search_path=${DB_SCHEMA:-public}&sslmode=disable"
       GF_LOG_LEVEL: "${GF_LOG_LEVEL:-warn}"
-      GF_PLUGINS_PREINSTALL: "grafana-simple-json-datasource"
+      GF_PLUGINS_PREINSTALL: "grafana-simple-json-datasource,grafana-clock-panel,grafana-piechart-panel,grafana-simple-json-datasource,maormil-rabbitmq-datasource,redis-app,redis-datasource,redis-datasource,redis-explorer-app,yesoreyeram-infinity-datasource"
       GF_SERVER_DOMAIN: "${GF_SERVER_DOMAIN:-my.grafana.server}"
       GF_SERVER_ROOT_URL: "${GF_SERVER_ROOT_URL:-http://my.grafana.server/}"
     extends:

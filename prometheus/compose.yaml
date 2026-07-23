@@ -15,3 +15,8 @@ services:
     volumes:
       - /mnt/sda1/docker/volumes/prometheus:/prometheus
       - ./config:/etc/prometheus:ro
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services
