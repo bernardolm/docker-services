@@ -17,7 +17,5 @@
 **/logs/
 **/tmp/
 *credential*
-homeassistant/config/*secret*.yaml
-obsidian/config
+*secret*
 terraform.tfvars
-zigbee2mqtt/config/devices.yml
