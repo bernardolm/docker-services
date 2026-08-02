@@ -1,4 +1,5 @@
-- name: scene.lights_on
+- id: id.scene.lights_on
+  name: scene.lights_on
   entities:
     light.porch_lamp:
       supported_color_modes:
@@ -15,7 +16,8 @@
       supported_features: 0
       state: "on"
   metadata: {}
-- name: scene.lights_off
+- id: id.scene.lights_off
+  name: scene.lights_off
   entities:
     light.porch_lamp:
       supported_color_modes:
