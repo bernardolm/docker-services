@@ -1,4 +1,5 @@
 .cache
+.claude
 .DS_Store
 .HA_VERSION
 .storage
@@ -14,8 +15,12 @@
 *.tfstate.*
 *.tmp
 **/__pycache__/
+**/.sencho-recovery*
 **/logs/
 **/tmp/
 *credential*
 *secret*
+my-org-chart/*.json
+obsidian/config
+rabbitmq/config/definitions.json
 terraform.tfvars
