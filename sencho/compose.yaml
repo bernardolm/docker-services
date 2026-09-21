@@ -1,18 +1,7 @@
 services:
 
-  init-volumes:
-    command: chmod -R ugo+rwX /app/data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - app_data:/app/data
-
   sencho:
     container_name: sencho
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     extends:
       file: ../_base/compose.yaml
       service: base
