@@ -1,13 +1,4 @@
 services:
-
-  init-volumes:
-    command: chmod -R ugo+rwX /data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - data:/data
-
   redis:
     command:
       - "redis-server"
@@ -15,9 +6,6 @@ services:
       - "--loglevel"
       - "${REDIS_LOG_LEVEL:-warning}"
     container_name: redis
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
       SKIP_FIX_PERMS: 1
     extends:
@@ -31,6 +19,22 @@ services:
     volumes:
       - ./config/redis.conf:/usr/local/etc/redis/redis.conf:ro
       - data:/data
+
+  redis-exporter:
+    container_name: redis-exporter
+    depends_on:
+      - redis
+    environment:
+      - REDIS_ADDR=redis://redis:6379
+      - GOMAXPROCS=1
+    extends:
+      file: ../_base/compose.yaml
+      service: base
+    image: oliver006/redis_exporter:latest
+    networks:
+      - docker-services
+    ports:
+      - 9121:9121
 
 volumes:
   data:

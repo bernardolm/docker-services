@@ -22,10 +22,14 @@ Configuração atual:
 
 ```conf
 appendonly yes
+appendfsync everysec
+maxmemory 2gb
 maxmemory-policy allkeys-lru
 ```
 
-Isso habilita AOF e define política LRU para remoção de chaves quando houver limite de memória.
+O serviço executa Redis 8.10 como instância standalone. AOF com sincronização a cada segundo e snapshots RDB mantêm os dados após reinicializações; isso não substitui backups fora da VM. O limite de dados é 2 GiB e o contêiner pode usar até 4 GiB para acomodar overhead e operações de persistência.
+
+Sentinel não é usado: uma única VM é um único domínio de falha. Alta disponibilidade requer ao menos uma réplica e processos Sentinel em domínios de falha independentes.
 
 ## Como subir
 
@@ -35,13 +39,13 @@ make -C redis start
 
 ## Acesso
 
-- Host: `localhost`
+- Host: `localhost` (somente na própria VM)
 - Porta: `6379`
 - Dentro da rede Docker: `redis:6379`
 
 ## Dados persistentes
 
-`${WORKDIR}` é montado em `/data`.
+O volume nomeado `data` é montado em `/data`.
 
 ## Ajuste obrigatório no host
 
