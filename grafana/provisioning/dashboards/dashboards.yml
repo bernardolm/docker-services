@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "Local dashboards"
+    allowUiUpdates: true
+    disableDeletion: true
+    editable: true
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards
+      foldersFromFilesStructure: true

@@ -1,0 +1,85 @@
+apiVersion: 1
+
+prune: true
+
+datasources:
+  # - name: Prometheus
+  #   access: proxy
+  #   type: prometheus
+  #   uid: prometheus_ds
+  #   url: http://host.docker.internal:9090
+  #   jsonData:
+  #     manageAlerts: true
+  #     timeInterval: 1s
+
+  # - name: Postgres by env
+  #   type: postgres
+  #   uid: postgres_env_ds
+  #   url: $__env{DS_POSTGRES_HOST}:5432
+  #   user: $__env{DS_POSTGRES_USER}
+  #   secureJsonData:
+  #     password: $__env{DS_POSTGRES_PASSWORD}
+  #   jsonData:
+  #     database: $__env{DS_POSTGRES_DBNAME}
+  #     sslmode: $__env{DS_POSTGRES_SSLMODE}
+  #     schema: $__env{DS_POSTGRES_SCHEMA}
+  #     postgresVersion: 1700
+  #     maxOpenConns: 30
+  #     maxIdleConns: 30
+  #     connMaxLifetime: 14400
+
+  # - name: RabbitMQ
+  #   access: proxy
+  #   type: maormil-rabbitmq-datasource
+  #   uid: rabbitmq_ds
+  #   url: http://host.docker.internal:15672
+  #   basicAuth: true
+  #   basicAuthUser: guest
+  #   secureJsonData:
+  #     basicAuthPassword: dummy-password
+  #   jsonData:
+  #     tlsSkipVerify: false
+
+  # - name: Pushgateway
+  #   access: proxy
+  #   type: yesoreyeram-infinity-datasource
+  #   uid: pushgateway_ds
+  #   url: http://host.docker.internal:9091
+  #   jsonData:
+  #     tlsSkipVerify: false
+
+  # - name: Redis
+  #   access: proxy
+  #   type: redis-datasource
+  #   uid: redis_ds
+  #   url: redis://host.docker.internal:6379
+  #   jsonData:
+  #     client: standalone
+  #     poolSize: 5
+  #     timeout: 10
+  #     pingInterval: 0
+  #     pipelineWindow: 0
+
+  # - name: Loki
+  #   access: proxy
+  #   type: loki
+  #   uid: loki_ds
+  #   url: http://host.docker.internal:3100
+  #   jsonData:
+  #     timeout: 60
+  #     maxLines: 1000
+
+  # - name: Zabbix
+  #   type: alexanderzobnin-zabbix-datasource
+  #   uid: zabbix_ds
+  #   url: http://host.docker.internal:9380/api_jsonrpc.php
+  #   jsonData:
+  #     username: $__env{DS_ZABBIX_USER}
+  #     trends: true
+  #     trendsFrom: 7d
+  #     trendsRange: 4d
+  #     cacheTTL: 1h
+  #     timeout: 30
+  #     disableReadOnlyUsersAck: true
+  #   secureJsonData:
+  #     password: $__env{DS_ZABBIX_PASSWORD}
