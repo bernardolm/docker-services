@@ -1,13 +1,5 @@
 services:
 
-  init-volumes:
-    command: chmod -R ugo+rwX /var/lib/postgresql/data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - var_lib_postgresql_data:/var/lib/postgresql/data
-
   postgres17:
     build: .
     command:
@@ -15,9 +7,6 @@ services:
       - "-c"
       - "log_min_messages=${POSTGRES_LOG_LEVEL:-info}"
     container_name: postgres17
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
       LANG: "pt_BR.UTF-8"
       PGDATA: /var/lib/postgresql/data/17/docker
