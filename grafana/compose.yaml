@@ -1,28 +1,174 @@
 services:
-
-  init-volumes:
-    command: chmod -R ugo+rwX /var/lib/grafana
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - var_lib_grafana:/var/lib/grafana
-
   grafana:
     container_name: grafana
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
-      GF_AUTH_GOOGLE_ALLOW_SIGN_UP: "${GF_AUTH_GOOGLE_ALLOW_SIGN_UP:-false}"
-      GF_AUTH_GOOGLE_CLIENT_ID: "${GF_AUTH_GOOGLE_CLIENT_ID:-}"
-      GF_AUTH_GOOGLE_CLIENT_SECRET: "${GF_AUTH_GOOGLE_CLIENT_SECRET:-}"
-      GF_AUTH_GOOGLE_ENABLED: "${GF_AUTH_GOOGLE_ENABLED:-false}"
-      GF_DATABASE_URL: "postgres://${DB_USER:-grafana}:${DB_PASSWORD:-dummy-password}@${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME:-grafana}?search_path=${DB_SCHEMA:-public}&sslmode=disable"
-      GF_LOG_LEVEL: "${GF_LOG_LEVEL:-warn}"
-      GF_PLUGINS_PREINSTALL: "grafana-simple-json-datasource,grafana-clock-panel,grafana-piechart-panel,grafana-simple-json-datasource,maormil-rabbitmq-datasource,redis-app,redis-datasource,redis-datasource,redis-explorer-app,yesoreyeram-infinity-datasource"
-      GF_SERVER_DOMAIN: "${GF_SERVER_DOMAIN:-my.grafana.server}"
-      GF_SERVER_ROOT_URL: "${GF_SERVER_ROOT_URL:-http://my.grafana.server/}"
+      DS_POSTGRES_DBNAME: ${DS_POSTGRES_DBNAME}
+      DS_POSTGRES_HOST: ${DS_POSTGRES_HOST}
+      DS_POSTGRES_PASSWORD: ${DS_POSTGRES_PASSWORD}
+      DS_POSTGRES_SCHEMA: ${DS_POSTGRES_SCHEMA}
+      DS_POSTGRES_SSLMODE: ${DS_POSTGRES_SSLMODE}
+      DS_POSTGRES_USER: ${DS_POSTGRES_USER}
+      GF_ANALYTICS_DEFAULT_LANGUAGE: pt-BR
+      GF_ANGULAR_SUPPORT_ENABLED: true
+      GF_APP_MODE: ${GF_APP_MODE:-production}
+      GF_AUTH_ANONYMOUS: ${GF_AUTH_ANONYMOUS:-false}
+      GF_AUTH_GOOGLE_ALLOW_ASSIGN_GRAFANA_ADMIN: ${GF_AUTH_GOOGLE_ALLOW_ASSIGN_GRAFANA_ADMIN:-true}
+      GF_AUTH_GOOGLE_ALLOW_SIGN_UP: ${GF_AUTH_GOOGLE_ALLOW_SIGN_UP:-true}
+      GF_AUTH_GOOGLE_ALLOWED_DOMAINS: ${GF_AUTH_GOOGLE_ALLOWED_DOMAINS}
+      GF_AUTH_GOOGLE_AUTO_LOGIN: ${GF_AUTH_GOOGLE_AUTO_LOGIN:-false}
+      GF_AUTH_GOOGLE_CLIENT_ID: ${GF_AUTH_GOOGLE_CLIENT_ID}
+      GF_AUTH_GOOGLE_CLIENT_SECRET: ${GF_AUTH_GOOGLE_CLIENT_SECRET}
+      GF_AUTH_GOOGLE_ENABLED: ${GF_AUTH_GOOGLE_ENABLED:-true}
+      GF_AUTH_GOOGLE_HOSTED_DOMAIN: ${GF_AUTH_GOOGLE_HOSTED_DOMAIN}
+      GF_AUTH_GOOGLE_ROLE_ATTRIBUTE_PATH: ${GF_AUTH_GOOGLE_ROLE_ATTRIBUTE_PATH:-(memberships[? roles[? name=='MANAGER'] && groupKey.id=='group@example.com'] && 'GrafanaAdmin') || (memberships[? roles[? name=='MEMBER'] && groupKey.id=='group@example.com'] && 'Admin') || 'Viewer'}
+      GF_AUTH_GOOGLE_ROLE_ATTRIBUTE_STRICT: ${GF_AUTH_GOOGLE_ROLE_ATTRIBUTE_STRICT:-true}
+      GF_AUTH_GOOGLE_SCOPES: openid email profile https://www.googleapis.com/auth/cloud-identity.groups.readonly
+      GF_AUTH_GOOGLE_SKIP_ORG_ROLE_SYNC: ${GF_AUTH_GOOGLE_SKIP_ORG_ROLE_SYNC:-false}
+      GF_AUTH_GOOGLE_USE_PKCE: ${GF_AUTH_GOOGLE_USE_PKCE:-true}
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: ${GF_DASHBOARDS_MIN_REFRESH_INTERVAL}
+      GF_DATABASE_HOST: ${GF_DATABASE_HOST}
+      GF_DATABASE_MAX_IDLE_CONN: ${GF_DATABASE_MAX_IDLE_CONN:-30}
+      GF_DATABASE_MAX_OPEN_CONN: ${GF_DATABASE_MAX_OPEN_CONN:-30}
+      GF_DATABASE_PASSWORD: ${GF_DATABASE_PASSWORD}
+      GF_DATABASE_TYPE: ${GF_DATABASE_TYPE:-postgres}
+      GF_DATABASE_URL: postgres://${GF_DATABASE_USER:-grafana}:${GF_DATABASE_PASSWORD:-dummy-password}@${GF_DATABASE_HOST:-postgres}:${GF_DATABASE_PORT:-5432}/${GF_DATABASE_NAME:-grafana}?search_path=${GF_DATABASE_SCHEMA:-public}&sslmode=${GF_DATABASE_SSL_MODE:-disable}
+      GF_DATAPROXY_KEEP_ALIVE_SECONDS: 30
+      GF_DATAPROXY_MAX_IDLE_CONNECTIONS_PER_HOST: 40
+      GF_DATAPROXY_MAX_IDLE_CONNECTIONS: 100
+      GF_DATAPROXY_TIMEOUT: 30
+      GF_DATE_FORMATS_DEFAULT_TIMEZONE: America/Sao_Paulo
+      GF_FEATURE_TOGGLES_ANGULARDEPRECATIONUI: ${GF_FEATURE_TOGGLES_ANGULARDEPRECATIONUI:-false}
+      GF_FEATURE_TOGGLES_EXTERNALSERVICEACCOUNTS: ${GF_FEATURE_TOGGLES_EXTERNALSERVICEACCOUNTS:-true}
+      GF_FEATURE_TOGGLES_NEWNAVIGATION: ${GF_FEATURE_TOGGLES_NEWNAVIGATION:-true}
+      GF_FEATURE_TOGGLES_PROVISIONING: ${GF_FEATURE_TOGGLES_PROVISIONING:-true}
+      GF_INTERNATIONALIZATION_ENABLED: true
+      GF_LOG_LEVEL: ${GF_LOG_LEVEL:-warn}
+      GF_LOG_MODE: ${GF_LOG_MODE:-console}
+      GF_METRICS_DISABLE_TOTAL_STATS: ${GF_METRICS_DISABLE_TOTAL_STATS:-false}
+      GF_METRICS_ENABLED: ${GF_METRICS_ENABLED:-true}
+      GF_NEWS_NEWS_FEED_ENABLED: ${GF_NEWS_NEWS_FEED_ENABLED:-false}
+      GF_PLUGIN_GRAFANA_IMAGE_RENDERER_RENDERING_IGNORE_HTTPS_ERRORS: ${GF_PLUGIN_GRAFANA_IMAGE_RENDERER_RENDERING_IGNORE_HTTPS_ERRORS:-true}
+      GF_QUERY_HISTORY_ENABLED: ${GF_QUERY_HISTORY_ENABLED:-true}
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD}
+      GF_SECURITY_ADMIN_USER: ${GF_SECURITY_ADMIN_USER}
+      GF_SECURITY_ANGULAR_SUPPORT_ENABLED: ${GF_SECURITY_ANGULAR_SUPPORT_ENABLED:-true}
+      GF_SERVER_DOMAIN: ${GF_SERVER_DOMAIN} # ex: my.grafana.server
+      GF_SERVER_ROOT_URL: ${GF_SERVER_ROOT_URL} # ex: http://my.grafana.server/
+      GF_USERS_ALLOW_SIGN_UP: ${GF_USERS_ALLOW_SIGN_UP:-false}
+      GF_USERS_AUTO_ASSIGN_ORG_ROLE: Viewer
+      GF_USERS_AUTO_ASSIGN_ORG: true
+      GF_USERS_LOGIN_DEFAULT_ORG_ID: 1
+      # plugins to install on start up
+      # GF_PLUGINS_PREINSTALL: >
+      #   ae3e-plotly-panel,
+      #   alertlist,
+      #   alertmanager,
+      #   alexanderzobnin-zabbix-app,
+      #   andrewbmchugh-flow-panel,
+      #   anilhut-flowx-panel,
+      #   annolist,
+      #   anyline-rangeslider-panel,
+      #   arabian9ts-gcpstatus-datasource,
+      #   benjaminfourmaux-status-panel,
+      #   blackcowmoo-googleanalytics-datasource,
+      #   blueswen-organization-panel,
+      #   boazreicher-mosaicplot-panel,
+      #   briangann-datatable-panel,
+      #   camptocamp-prometheus-alertmanager-datasource,
+      #   debug,
+      #   dvelop-odata-datasource,
+      #   dzaczek-alpineclock-panel,
+      #   dzaczek-splitflap-panel,
+      #   equansdatahub-tree-panel,
+      #   esnet-matrix-panel,
+      #   esnet-networkmap-panel,
+      #   frser-sqlite-datasource,
+      #   golioth-websocket-datasource,
+      #   googlecloud-logging-datasource,
+      #   googlecloud-trace-datasource,
+      #   grafana-clock-panel,
+      #   grafana-github-datasource,
+      #   grafana-googlesheets-datasource,
+      #   grafana-graphviz-panel,
+      #   grafana-llm-app,
+      #   grafana-lokioperational-app,
+      #   grafana-metricsdrilldown-app,
+      #   grafana-mqtt-datasource,
+      #   grafana-piechart-panel,
+      #   grafana-polystat-panel,
+      #   grafana-simple-json-datasource,
+      #   grafana-synthetic-monitoring-app,
+      #   grafana-xyzchart-panel,
+      #   hamedkarbasi93-kafka-datasource,
+      #   hamedkarbasi93-nodegraphapi-datasource,
+      #   hpehpc-grafanaclusterview-panel,
+      #   influxdb,
+      #   innius-grpc-datasource,
+      #   integrationmatters-comparison-panel,
+      #   isaozler-paretochart-panel,
+      #   isaozler-shiftselector-panel,
+      #   jaeger,
+      #   kensobi-spc-panel,
+      #   kensobi-spccad-panel,
+      #   kensobi-spchistogram-panel,
+      #   kensobi-spcpareto-panel,
+      #   logs,
+      #   macropower-analytics-panel,
+      #   magnesium-wordcloud-panel,
+      #   maormil-rabbitmq-datasource,
+      #   marcusolsson-calendar-panel,
+      #   marcusolsson-csv-datasource,
+      #   marcusolsson-gantt-panel,
+      #   marcusolsson-hourly-heatmap-panel,
+      #   marcusolsson-json-datasource,
+      #   marcusolsson-static-datasource,
+      #   marcusolsson-treemap-panel,
+      #   mckn-funnel-panel,
+      #   nagasudhirpulla-api-datasource,
+      #   neildengg-grafmaid-panel,
+      #   netsage-bumpchart-panel,
+      #   netsage-slopegraph-panel,
+      #   nikosc-percenttrend-panel,
+      #   nline-plotlyjs-panel,
+      #   nodeGraph,
+      #   novatec-sdg-panel,
+      #   opentsdb,
+      #   pgillich-tree-panel,
+      #   philipsgis-phlowchart-panel,
+      #   redis-app,
+      #   redis-datasource,
+      #   redis-explorer-app,
+      #   sarika1731-smartanalytics-panel,
+      #   serrrios-statusoverview-panel,
+      #   simpod-json-datasource,
+      #   smelentyev-tablecolumngrouping-panel,
+      #   speakyourcode-button-panel,
+      #   stackdriver,
+      #   startree-pinot-datasource,
+      #   stat,
+      #   state-timeline,
+      #   status-history,
+      #   table,
+      #   taminomara-hostoverview-panel,
+      #   teuwsenservices-radio-panel,
+      #   tim012432-calendarheatmap-panel,
+      #   timeseries,
+      #   timomyl-organisations-panel,
+      #   timurdigital-claudestats-app,
+      #   tobiasworkstech-parquets3-datasource,
+      #   traces,
+      #   trend,
+      #   vaduga-mapgl-panel,
+      #   ventura-psychrometric-panel,
+      #   ventura-pumpchart-panel,
+      #   volkovlabs-echarts-panel,
+      #   volkovlabs-form-panel,
+      #   volkovlabs-table-panel,
+      #   volkovlabs-variable-panel,
+      #   vonage-status-panel,
+      #   xychart,
+      #   yesoreyeram-infinity-datasource,
+      #   zestairlove-compacthostmap-panel
     extends:
       file: ../_base/compose.yaml
       service: base

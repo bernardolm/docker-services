@@ -66,6 +66,27 @@ Reiniciar após alterar provisionamento:
 make -C grafana restart
 ```
 
+## Plugins removidos
+
+### Por exigirem licença Enterprise
+
+- grafana-cloudflare-datasource
+- grafana-honeycomb-datasource
+- grafana-jenkins-datasource
+- grafana-logicmonitor-datasource
+- grafana-looker-datasource
+- grafana-mongodb-datasource
+- grafana-zendesk-datasource
+
+### Outros erros
+
+- elasticsearch
+- graph
+- kensobi-spcboxplot-panel
+- kensobi-spcbullet-panel
+- loki
+- tempo
+
 ## Referências
 
 <https://grafana.com/docs/grafana/latest/administration/provisioning/>
