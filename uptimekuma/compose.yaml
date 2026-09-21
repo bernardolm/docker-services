@@ -1,8 +1,0 @@
-services:
-
-  uptimekuma:
-    extends:
-      file: ../_base/compose.yaml
-      service: base
-    container_name: uptimekuma
-    image: uptimekuma
