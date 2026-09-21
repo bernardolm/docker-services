@@ -1,34 +1,26 @@
 services:
-
-  init-volumes:
-    command: chmod -R ugo+rwX /data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - data:/data
-
   prometheus:
     command:
-      - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/data"
-      - "--web.enable-lifecycle"
       - "--log.level=${PROMETHEUS_LOG_LEVEL:-info}"
+      - "--query.max-concurrency=32"
+      - "--query.max-samples=50000000"
+      - "--storage.tsdb.retention.time=90d"
+      - "--storage.tsdb.retention.size=15GB"
     container_name: prometheus
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     extends:
       file: ../_base/compose.yaml
       service: base
-    image: prom/prometheus:v3.10.0-distroless
+    image: prom/prometheus:latest-distroless
     networks:
       - docker-services
     ports:
       - 9090:9090
     volumes:
-      - data:/data
       - ./config:/etc/prometheus:ro
+      - ./config/prometheus.yml:/prometheus/prometheus.yml:ro
+      - ./config/scrape_configs:/scrape_configs:ro
+      - data:/data
 
 volumes:
   data:

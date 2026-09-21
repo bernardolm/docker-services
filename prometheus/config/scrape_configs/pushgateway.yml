@@ -1,6 +1,11 @@
 scrape_configs:
   - job_name: pushgateway
     honor_labels: true
+    # Payload grows unbounded (pushed metric groups never expire/get deleted
+    # upstream) — the global 1s scrape_timeout isn't enough margin once
+    # encoding+transfer takes longer than that, causing Prometheus to abort
+    # mid-response ("broken pipe" on the pushgateway side).
+    scrape_interval: 5s
+    scrape_timeout: 4s
     static_configs:
-      - targets:
-          - pushgateway:9091
+      - targets: ["host.docker.internal:9091"]
