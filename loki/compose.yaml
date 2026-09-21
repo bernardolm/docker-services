@@ -1,19 +1,8 @@
 services:
 
-  init-volumes:
-    command: chmod -R ugo+rwX /loki
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - loki:/loki
-
   loki:
     command: "-config.expand-env=true -config.file=/mnt/config/config.yml"
     container_name: loki
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
       LOKI_LOG_LEVEL: "${LOKI_LOG_LEVEL:-info}"
     extends:
