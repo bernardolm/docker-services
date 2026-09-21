@@ -1,22 +1,12 @@
 services:
-
-  init-volumes:
-    command: chmod -R ugo+rwX /data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - data:/data
-
   pushgateway:
     command:
       - "--log.level=${PUSHGATEWAY_LOG_LEVEL:-info}"
       - "--persistence.file=/data/persistence.store"
-      - "--web.external-url=https://pushgateway.my-domain.com"
+      - "--persistence.interval=1s"
+      - "--push.enable-utf8-names"
+      - "--web.external-url=${PUSHGATEWAY_WEB_EXTERNAL_URL:-https://pushgateway.my-domain.com}"
     container_name: pushgateway
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     extends:
       file: ../_base/compose.yaml
       service: base
@@ -27,6 +17,38 @@ services:
       - 9091:9091
     volumes:
       - data:/data
+
+  # Pushgateway never expires pushed metric groups on its own — its own
+  # maintainers reject TTL/expiry as an anti-pattern. The pushing client can't
+  # know when it's safe to delete either: it has no visibility into whether
+  # Prometheus already scraped it. Only Prometheus knows that, so this asks
+  # Prometheus directly (see cleanup.py) and deletes only what's confirmed
+  # already collected — no age guessing, no cooperation needed from whatever
+  # pushes to pushgateway.
+  pushgateway-cleanup:
+    command:
+      - "sh"
+      - "-c"
+      - "while true; do python3 /cleanup.py; sleep ${PUSHGATEWAY_CLEANUP_INTERVAL:-30}; done"
+    container_name: pushgateway_cleanup
+    deploy:
+      resources:
+        limits:
+          cpus: "0.05"
+          memory: 64m
+    depends_on:
+      - pushgateway
+    environment:
+      PUSHGATEWAY_URL: http://pushgateway:9091
+      PROMETHEUS_URL: http://prometheus:9090
+    extends:
+      file: ../_base/compose.yaml
+      service: base
+    image: python:3-alpine
+    networks:
+      - docker-services
+    volumes:
+      - ./cleanup.py:/cleanup.py:ro
 
 volumes:
   data:
