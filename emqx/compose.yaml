@@ -1,35 +1,28 @@
 services:
-
-  init-volumes:
-    command: chmod -R ugo+rwX /opt/emqx/data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - opt_emqx_data:/opt/emqx/data
-
   emqx:
     container_name: emqx
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${EMQX_DASHBOARD__DEFAULT_PASSWORD:-dummy-password}
+      EMQX_DASHBOARD__DEFAULT_USERNAME: ${EMQX_DASHBOARD__DEFAULT_USERNAME:-admin}
+      EMQX_FEATURES: FULL # ESSENTIAL # dashboard,data_integration
       EMQX_LOG_CONSOLE_LEVEL: ${EMQX_LOG_CONSOLE_LEVEL:-info}
-      EMQX_NODE_NAME: emqx@lan
+      EMQX_NODE__DEFAULT_LISTENER_ADDRESS: all
+      EMQX_NODE_NAME: emqx@emqx
+      EMQX_TELEMETRY__ENABLE: "false"
     extends:
       file: ../_base/compose.yaml
       service: base
+    hostname: emqx
     image: emqx/emqx:latest
     networks:
       - docker-services
     ports:
+      - 18083:18083
       - 1883:1883
-      # - 8083:8083
-      # - 8084:8084
-      # - 8883:8883
-      # - 18083:18083
+      - 8083:8083
+      - 8084:8084
+      - 8883:8883
     volumes:
-      - ./config/emqx.conf:/etc/emqx/emqx.conf:ro
       - opt_emqx_data:/opt/emqx/data
 
 volumes:
