@@ -1,23 +1,16 @@
 services:
 
-  init-volumes:
-    command: chmod -R ugo+rwX /data/data /meili_data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - data_data:/data/data
-      - meili_data:/meili_data
-
   linkwarden:
     container_name: linkwarden
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-linkwarden}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres17}:5432/${POSTGRES_DBNAME:-linkwarden}
-      MEILI_MASTER_KEY: '${MEILI_MASTER_KEY}'
-      NEXTAUTH_SECRET: '${NEXTAUTH_SECRET}'
+      CUSTOM_OPENAI_BASE_URL: ${CUSTOM_OPENAI_BASE_URL:-http://host.docker.internal:11434}
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-linkwarden}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-host.docker.internal}:5432/${POSTGRES_DBNAME:-linkwarden}"
+      MEILI_MASTER_KEY: "${MEILI_MASTER_KEY}"
+      NEXT_PUBLIC_OLLAMA_ENDPOINT_URL: ${NEXT_PUBLIC_OLLAMA_ENDPOINT_URL:-http://host.docker.internal:11434}
+      NEXTAUTH_SECRET: "${NEXTAUTH_SECRET}"
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}  # phi3:mini-4k, phi4-mini
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+      OPENAI_MODEL: ${OPENAI_MODEL:-qwen3.5:4b}  # phi3:mini-4k, phi4-mini
     extends:
       file: ../_base/compose.yaml
       service: base
@@ -28,15 +21,12 @@ services:
       - 13276:3000
     volumes:
       - ./config/linkwarden.conf:/usr/local/etc/linkwarden/linkwarden.conf:ro
-      - data_data:/data/data
+      - data:/data/data
 
   meilisearch:
     container_name: meilisearch
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
-      MEILI_MASTER_KEY: '${MEILI_MASTER_KEY}'
+      MEILI_MASTER_KEY: "${MEILI_MASTER_KEY}"
     extends:
       file: ../_base/compose.yaml
       service: base
@@ -47,7 +37,7 @@ services:
       - meili_data:/meili_data
 
 volumes:
-  data_data:
+  data:
   meili_data:
 
 networks:
