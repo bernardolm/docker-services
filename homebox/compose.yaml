@@ -1,18 +1,7 @@
 services:
 
-  init-volumes:
-    command: chmod -R ugo+rwX /data
-    image: alpine
-    network_mode: none
-    user: root
-    volumes:
-      - data:/data
-
   homebox:
     container_name: homebox
-    depends_on:
-      init-volumes:
-        condition: service_completed_successfully
     environment:
       # HBOX_LOG_FORMAT: text
       # HBOX_WEB_MAX_UPLOAD_SIZE: 10
