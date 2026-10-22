@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tphakala/birdnet-go/main/config.schema.json
+# $schema: https://raw.githubusercontent.com/tphakala/birdnet-go/main/config.schema.json
+
+main:
+  name: VargemGrandeRio
+  timeas24h: true
+birdnet:
+  locationconfigured: true
+  locale: pt-br
+perch:
+  modelpath: /home/birdnet/.config/birdnet-go/models/perch-v2/perch_v2_eastern-brazil_no_dft.onnx
+  labelpath: /home/birdnet/.config/birdnet-go/models/perch-v2/perch_v2_eastern-brazil_labels.txt
+birdnetv3:
+  modelpath: /home/birdnet/.config/birdnet-go/models/birdnet-v3.0/birdnet_v3.0_eastern-brazil_fp32.onnx
+  labelpath: /home/birdnet/.config/birdnet-go/models/birdnet-v3.0/birdnet_v3.0_eastern-brazil_labels.txt
+models:
+  enabled:
+    - birdnet
+    - perch_v2
+    - birdnet_v3.0
+lowmemory:
+  mode: auto
+realtime:
+  ebird:
+    enabled: true
+    apikey: dummy-api-key
+    locale: pt
+  rtsp:
+    streams:
+      - name: Mic do quintal (rpi3b)
+        url: rtsp://192.168.0.42:8554/mic
+        enabled: true
+        type: rtsp
+        transport: tcp
+        channelMode: downmix
+        mediaMode: full-stream
+        gain: 0
+        quietHours:
+          enabled: false
+          mode: fixed
+          startTime: "22:00"
+          endTime: "06:00"
+          startEvent: sunset
+          startOffset: 0
+          endEvent: sunrise
+          endOffset: 0
+        models:
+          - birdnet
+          - perch_v2
+          - birdnet_v3.0
+    transport: tcp
+  mqtt:
+    enabled: true
+    broker: tcp://host.docker.internal:1883
+    topic: birdnet
+    retain: true
+    retrysettings:
+      enabled: true
+    tls:
+      enabled: false
+      insecureskipverify: true
+    homeassistant:
+      enabled: true
+      discovery_prefix: homeassistant
+      device_name: BirdNET-Go
+  monitoring:
+    enabled: true
+    cpu:
+      enabled: true
+    memory:
+      enabled: true
+    disk:
+      enabled: true
+      paths:
+        - /
+  species:
+    exclude:
+      - Dog
+      - Engine
+      - Fireworks
+      - Gun
+      - Gunshot
+      - Motorcycle
+      - Siren
+  weather:
+    provider: yrno
+webserver:
+  enabled: true
+  port: "8080"
+security:
+  baseurl: https://birdnet.mydomain.com
+  host: birdnet.mydomain.com
+  allowsubnetbypass:
+    enabled: true
+    subnet: 192.168.0.0/24
+  publicaccess:
+    liveaudio: false
+  privatemode: true
+  basicauth:
+    enabled: true
+    password: foobar
+  sessionsecret: dummy-secret
+output:
+  sqlite:
+    enabled: true
+    path: birdnet.db
