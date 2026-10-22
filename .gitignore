@@ -1,3 +1,11 @@
+birdnet/data
+birdnet/config/.system_id
+birdnet/config/diagnostics
+birdnet/config/model-catalog.json
+birdnet/config/hls
+birdnet/config/models
+birdnet/config/sessions
+birdnet/config/tokens.json
 .cache
 .claude
 .DS_Store
