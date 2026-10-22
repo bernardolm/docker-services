@@ -1,0 +1,45 @@
+services:
+  birdnet-go:
+    container_name: birdnet-go
+    environment:
+      BIRDNET_AAC_ENCODER: ${BIRDNET_AAC_ENCODER:-native}
+      BIRDNET_GID: ${BIRDNET_GID:-1000}
+      BIRDNET_HOST: ${BIRDNET_HOST:-host.docker.internal}
+      BIRDNET_LATITUDE: ${BIRDNET_LATITUDE}
+      BIRDNET_LOCALE: ${BIRDNET_LOCALE:-pt-br}
+      BIRDNET_LONGITUDE: ${BIRDNET_LONGITUDE}
+      BIRDNET_MP3_ENCODER: ${BIRDNET_MP3_ENCODER:-native}
+      BIRDNET_SECURITY_AUTOTLS: ${BIRDNET_SECURITY_AUTOTLS:-false}
+      BIRDNET_SECURITY_HOST: ${BIRDNET_HOST:-host.docker.internal}
+      BIRDNET_UID: ${BIRDNET_UID:-1000}
+      SKIP_CHOWN: ${SKIP_CHOWN:-false}
+      TZ: ${TZ:-America/Sao_Paulo}
+    extends:
+      file: ../_base/compose.yaml
+      service: base
+    image: ghcr.io/tphakala/birdnet-go:latest
+    networks:
+      - docker-services
+    ports:
+      - 18390:8080/tcp
+      - 18393:8443/tcp
+    tmpfs:
+      - /config/hls:exec,size=50M,uid=${BIRDNET_UID:-1000},gid=${BIRDNET_GID:-1000},mode=0755
+    volumes:
+      - ./config:/config
+      - ./data:/data
+      - /run/avahi-daemon:/run/avahi-daemon:ro
+      - /run/dbus:/run/dbus:ro
+      - ./config.yaml:/config/config.yaml
+
+# volumes:
+#  data:
+#  config:
+#    driver: local
+#  data:
+#    driver: local
+
+networks:
+  docker-services:
+    external: true
+    name: docker-services
