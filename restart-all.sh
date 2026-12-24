@@ -1,37 +1,23 @@
-#!/usr/bin/env bash
+#!/usr/bin/env /bin/sh
 
 set -euo pipefail
 
-ignore=(
-	_base
-	# atuin
-	casaos
-	# emqx
-	grafana
-	# homeassistant
-	homebox
-	# linkwarden
-	loki
-	node-red
-	obsidian
-	# ollama
-	pihole
-	# postgres17
-	prometheus
-	pushgateway
-	redis
-	# sencho
-	siyuan
-	vaultwarden
-	workadventure
-	# zigbee2mqtt
+services=(
+        atuin
+        birdnet
+        emqx
+        homeassistant
+        linkwarden
+        ollama
+        postgres17
+        zigbee2mqtt
 )
 
-while IFS= read -r -d '' compose_file; do
-	service_path=$(dirname "$compose_file")
-	service_name=$(basename "$service_path")
+for service_name in "${services[@]}"; do
+	service_path="./${service_name}"
 
-	if printf '%s\n' "${ignore[@]}" | grep -Fxq "$service_name"; then
+	if [ ! -f "${service_path}/compose.yaml" ] && [ ! -f "${service_path}/compose.yml" ]; then
+		printf '\n> skipping %s (no compose file)\n' "$service_name" >&2
 		continue
 	fi
 
@@ -40,6 +26,4 @@ while IFS= read -r -d '' compose_file; do
 		cd "$service_path"
 		make remove start &
 	)
-done < <(
-  find . -type f \( -name 'compose.yaml' -o -name 'compose.yml' \) -print0 | sort -z
-)
+done
