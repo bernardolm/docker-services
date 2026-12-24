@@ -1,6 +1,10 @@
 services:
   birdnet-go:
     container_name: birdnet-go
+
+    devices:
+      - /dev/snd:/dev/snd
+
     environment:
       BIRDNET_AAC_ENCODER: ${BIRDNET_AAC_ENCODER:-native}
       BIRDNET_GID: ${BIRDNET_GID:-1000}
@@ -17,6 +21,8 @@ services:
     extends:
       file: ../_base/compose.yaml
       service: base
+    group_add:
+      - audio
     image: ghcr.io/tphakala/birdnet-go:latest
     networks:
       - docker-services
